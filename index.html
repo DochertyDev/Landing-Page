@@ -173,9 +173,18 @@
             .projects-grid { grid-template-columns: 1fr; }
             .project-content { padding: 24px; }
             .project-title { font-size: 22px; }
-            .certifications-grid { gap: 14px; }
-            .cert-card { padding: 18px 14px; }
-            .cert-title { font-size: 15px; }
+            .certifications-grid { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 12px; }
+            .cert-card {
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr);
+                align-content: center;
+                column-gap: 14px;
+                padding: 14px;
+            }
+            .issuer-logo { grid-row: span 3; align-self: center; margin-bottom: 0; }
+            .cert-title { font-size: 15px; line-height: 1.35; text-wrap: balance; }
+            .cert-issuer { margin-top: 4px; }
+            .cert-date { margin-top: 2px; }
             .testimonial-card { padding-left: 24px; }
             .testimonial-text { font-size: 16px; }
             .linktree-grid { grid-template-columns: 1fr; gap: 10px; }
@@ -188,7 +197,7 @@
             .platform-plane strong { font-size: 21px; }
             .platform-plane p { font-size: 11px; }
             .platform-symbol { min-width: 22px; font-size: 24px; }
-            .certifications-grid { grid-template-columns: 1fr; }
+            .cert-card { padding-inline: 10px; column-gap: 10px; }
             .link-card { font-size: 15px; gap: 12px; }
         }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
