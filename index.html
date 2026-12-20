@@ -39,10 +39,10 @@
         [hidden] { display: none !important; }
         .skip-link { position: absolute; top: 12px; left: 16px; z-index: 10; padding: 12px 20px; background: white; color: var(--navy); transform: translateY(-180%); }
         .skip-link:focus { transform: none; }
-        .site-header { background: var(--navy); color: #f8fbff; padding: 28px var(--gutter) 0; }
-        .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 28px; border-bottom: 1px solid #31445e; }
+        .site-header { background: var(--navy); color: #f8fbff; padding: 14px var(--gutter) 0; }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 15px; border-bottom: 1px solid #31445e; }
         .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; text-decoration: none; letter-spacing: -.5px; white-space: nowrap; }
-        .brand-mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid #87b9eb; border-radius: 50%; font-size: 12px; }
+        .brand-mark { flex: none; width: 60px; height: 60px; border: 1px solid #87b9eb; border-radius: 50%; }
         .site-nav { display: flex; gap: 28px; flex-wrap: wrap; font-size: 14px; color: #c2d1e4; }
         .site-nav a { text-decoration: none; }
         .site-nav a:hover { color: white; text-decoration: underline; }
@@ -150,7 +150,7 @@
             .site-header { padding-top: 24px; }
             .header-inner { align-items: flex-start; gap: 20px; padding-bottom: 24px; }
             .brand { font-size: 18px; }
-            .brand-mark { display: none; }
+            .brand-mark { width: 46px; height: 46px; }
             .site-nav { font-size: 12px; gap: 10px 16px; justify-content: flex-end; max-width: 230px; }
             .hero { padding-top: 42px; }
             .hero-layout { grid-template-columns: 1fr; gap: 45px; padding-bottom: 30px; }
@@ -190,7 +190,11 @@
             .linktree-grid { grid-template-columns: 1fr; gap: 10px; }
             .site-footer { flex-wrap: wrap; }
         }
+        @media (min-width: 371px) and (max-width: 440px) {
+            .brand { white-space: normal; line-height: 1.2; max-width: 134px; align-self: center; }
+        }
         @media (max-width: 370px) {
+            .brand-mark { width: 40px; height: 40px; }
             .header-inner { flex-direction: column; gap: 18px; }
             .site-nav { justify-content: flex-start; max-width: none; }
             .platform-plane { padding: 17px 14px; gap: 12px; }
@@ -214,7 +218,7 @@
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header"><div class="header-inner">
-        <a class="brand" href="#hero"><span class="brand-mark" aria-hidden="true">SD</span>Sean Docherty</a>
+        <a class="brand" href="#hero"><img class="brand-mark" src="images/sean-docherty.webp" width="60" height="60" alt="">Sean Docherty</a>
         <nav class="site-nav" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a></nav>
     </div></header>
     <main id="main">
