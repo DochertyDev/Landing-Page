@@ -115,7 +115,7 @@ h1 {
   background: var(--color);
   position: relative;
   border: var(--line);
-  border-radius: 0 30px 30px 30px;
+  border-radius: 0 30px 30px;
   padding: 0 var(--pad) 48px;
 }
 #experience {
@@ -301,7 +301,7 @@ footer a {
     font-size: 14px;
   }
   .folder {
-    border-radius: 0 18px 18px 18px;
+    border-radius: 0 18px 18px;
     padding-bottom: 38px;
   }
   .folder > summary span {
