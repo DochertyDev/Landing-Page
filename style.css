@@ -210,6 +210,19 @@ article {
   padding: 24px 0;
   border-top: var(--line);
 }
+.entry-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.entry-heading img {
+  flex: none;
+  object-fit: contain;
+  padding: 5px;
+  background: white;
+  border: var(--line);
+  border-radius: 50%;
+}
 h3 {
   font-size: clamp(32px, 3.2vw, 46px);
 }
@@ -401,6 +414,15 @@ footer nav {
   }
   h2 {
     font-size: 8.2vw;
+  }
+  .entry-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .entry-heading img {
+    width: 40px;
+    height: 40px;
+    padding: 3px;
   }
   .choices {
     display: grid;
