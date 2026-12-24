@@ -1,24 +1,21 @@
 <p align="center">
   <a href="https://dochertydev.github.io/Landing-Page/">
-    <img src="images/atlas-mark.svg" width="150" alt="Sean Docherty — Atlas portfolio icon">
+    <img src="images/folder.svg" width="112" alt="Sean Docherty’s portfolio">
   </a>
 </p>
 
-<div align="center">Click the icon above to access the page!</div>
+# Sean Docherty’s portfolio
 
-<h1 align="center">
-Landing-Page
-</h1>
+[Explore the live portfolio](https://dochertydev.github.io/Landing-Page/) · [View the mobile screenshot](images/Mobile.png)
 
-<h2 align="center">This repository contains the source code for my personal portfolio landing page.</h2>
+[![Portfolio with the Personal projects folder open to RedactFlow](images/LandingPageScreenshot.png)](https://dochertydev.github.io/Landing-Page/)
 
-<br />
+## Run locally
 
-<div align="center">
+Open `index.html` or run `python3 -m http.server 3000` from the repository and visit [localhost](http://localhost:3000/). No build step is required.
 
-<a href="https://dochertydev.github.io/Landing-Page/">
-<img src="images/LandingPageScreenshot.png" alt="Sean Docherty’s Atlas portfolio opening section: introduction and layered platform illustration" width="800" style="border-radius: 16px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);">
-</a>
+## Update the projects
 
-<p><a href="https://dochertydev.github.io/Landing-Page/">Explore the full portfolio</a></p>
-</div>
+Each article in `.projects` in `index.html` contains the project copy, links and static illustration. Reorder whole articles to change the featured projects. The first four use their short `data-label` names in the selector. The rest appear under More projects. Keep existing description IDs stable for shared links.
+
+An optional `data-demo` key connects an article to a renderer in `demos.js`. Leave it out for a static illustration. `portfolio.js` handles selection, visibility and motion preferences. Without JavaScript, all nine projects are available in the folder.

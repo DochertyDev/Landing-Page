@@ -1,579 +1,648 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sean Docherty | Senior Consultant · Certinia, Salesforce &amp; AI</title>
-    <meta name="description" content="Sean Docherty — Senior Consultant · Certinia, Salesforce &amp; AI. Explore consulting experience, certifications, and independent projects.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Sean Docherty | Senior Consultant · Certinia, Salesforce &amp; AI
+    </title>
+    <meta
+      name="description"
+      content="Sean Docherty — Senior Consultant · Certinia, Salesforce &amp; AI. Explore consulting experience, certifications, and independent projects."
+    />
 
-    <link rel="icon" href="images/favicon.ico?v=transparent-2" sizes="any">
-    <meta name="theme-color" content="#091d38">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=transparent-2">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png?v=transparent-2">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png?v=transparent-2">
-    <link rel="manifest" href="images/site.webmanifest?v=transparent-2">
+    <link rel="icon" href="images/favicon.ico?v=folder-1" sizes="any" />
+    <meta name="theme-color" content="#faf8ed" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="images/apple-touch-icon.png?v=folder-1"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="images/favicon-32x32.png?v=folder-1"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="images/favicon-16x16.png?v=folder-1"
+    />
+    <link rel="manifest" href="images/site.webmanifest?v=folder-1" />
 
-    <style>
-
-        /* Atlas: a connected platform practice, expressed in layered blues. */
-        :root {
-            color-scheme: light;
-            --navy: #091d38;
-            --ink: #112c4e;
-            --muted: #506783;
-            --ice: #b7d9ff;
-            --paper: #f0f5fb;
-            --line: #d3dfec;
-            --content: 1216px;
-            --gutter: max(24px, calc((100% - var(--content)) / 2));
-        }
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-        body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 'Segoe UI', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-        h1, h2, h3, h4, p { margin: 0; }
-        h1, h2, h3, h4 { line-height: 1.2; }
-        a { color: inherit; text-underline-offset: 5px; }
-        button { font: inherit; }
-        button, a { -webkit-tap-highlight-color: transparent; }
-        a:focus-visible, button:focus-visible { outline: 3px solid #c77c08; outline-offset: 5px; }
-        [hidden] { display: none !important; }
-        .skip-link { position: absolute; top: 12px; left: 16px; z-index: 10; padding: 12px 20px; background: white; color: var(--navy); transform: translateY(-180%); }
-        .skip-link:focus { transform: none; }
-        .site-header { background: var(--navy); color: #f8fbff; padding: 14px var(--gutter) 0; }
-        .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 15px; border-bottom: 1px solid #31445e; }
-        .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; text-decoration: none; letter-spacing: -.5px; white-space: nowrap; }
-        .brand-mark { flex: none; width: 60px; height: 60px; border: 1px solid #87b9eb; border-radius: 50%; }
-        .site-nav { display: flex; gap: 28px; flex-wrap: wrap; font-size: 14px; color: #c2d1e4; }
-        .site-nav a { text-decoration: none; }
-        .site-nav a:hover { color: white; text-decoration: underline; }
-        .hero { background: var(--navy); color: #f8fbff; padding: 70px var(--gutter) 0; }
-        .hero-layout { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 75px; padding-bottom: 60px; }
-        .hero-role { color: #9cbbdc; font-size: 14px; margin-bottom: 26px; }
-        .hero h1 { font-size: clamp(60px, 5.5vw, 80px); line-height: 1.05; font-weight: 450; letter-spacing: -4px; }
-        .hero-headline { margin-top: 27px; max-width: 39ch; font-size: 18px; color: #b5c7de; }
-        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 30px; }
-        .btn { display: inline-flex; justify-content: center; align-items: center; padding: 14px 24px; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 5px; background: var(--ice); color: var(--navy); }
-        .btn:hover { background: #d8eaff; }
-        .hero-text-link { color: var(--ice); font-size: 14px; }
-        /* Same three-dimensional graphic as the chosen Atlas sample. */
-        .platform-stack { position: relative; height: 390px; perspective: 900px; }
-        .platform-plane { position: absolute; left: 3%; width: 94%; min-height: 135px; padding: 24px 30px; border: 1px solid #6a95c7; border-radius: 12px; transform: rotateY(-13deg) rotateX(14deg) rotateZ(-8deg); box-shadow: 0 24px 45px #010c1c55; display: flex; align-items: center; gap: 26px; }
-        .platform-plane strong { font-size: 27px; font-weight: 500; letter-spacing: -1px; line-height: 1.2; }
-        .platform-plane p { font-size: 13px; margin-top: 6px; line-height: 1.6; }
-        .platform-symbol { font-size: 35px; min-width: 40px; }
-        .platform-plane.ai { background: #bfdcff; color: #173b65; top: 0; z-index: 3; }
-        .platform-plane.salesforce { background: #306ca6; color: white; top: 114px; z-index: 2; left: 0; }
-        .platform-plane.certinia { background: #123451; color: #c7e0f8; top: 228px; z-index: 1; left: -3%; }
-        .hero-cta { display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 26px 0 28px; border-top: 1px solid #31445e; }
-        .hero-cta a { color: #b5c7de; font-size: 13px; }
-        .section { padding: 72px var(--gutter); }
-        .section-title { font-size: clamp(30px, 3vw, 40px); font-weight: 500; letter-spacing: -1.3px; margin-bottom: 34px; }
-        .section-intro { max-width: 60ch; margin: -16px 0 34px; color: var(--muted); font-size: 16px; }
-        #about { background: white; display: grid; grid-template-columns: 1fr 2fr; gap: 60px; }
-        .about-content { max-width: 75ch; font-size: 16px; color: var(--muted); }
-        .about-content p + p { margin-top: 22px; }
-        .about-content strong { color: var(--ink); font-weight: 600; }
-        .timeline { position: relative; border-left: 1px solid #b0c7e0; margin-left: 8px; }
-        .timeline-item { position: relative; padding: 0 0 38px 36px; }
-        .timeline-item:last-child { padding-bottom: 0; }
-        .timeline-marker { position: absolute; left: -6px; top: 9px; width: 11px; height: 11px; background: #306ca6; border-radius: 50%; box-shadow: 0 0 0 6px var(--paper); }
-        .timeline-content { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px 55px; }
-        .timeline-title { font-size: 24px; font-weight: 550; letter-spacing: -.6px; }
-        .timeline-meta { grid-column: 1; color: var(--muted); font-size: 14px; }
-        .timeline-company { display: inline-flex; align-items: center; gap: 12px; vertical-align: middle; color: #225d96; font-weight: 600; }
-        .employer-logo { display: inline-grid; place-items: center; flex: 0 0 56px; width: 56px; height: 56px; border: 1px solid var(--line); border-radius: 50%; background: white; }
-        .employer-logo img { display: block; width: 44px; height: 44px; object-fit: contain; }
-        .employer-logo .deloitte-icon { border-radius: 50%; }
-        .timeline-description { grid-column: 2; grid-row: 1 / span 3; margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
-        .timeline-description li + li { margin-top: 10px; }
-        #projects { background: var(--paper); }
-        .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-        .project-card { background: white; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
-        .project-thumbnail { position: relative; isolation: isolate; aspect-ratio: 16 / 8; background: var(--navy); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 24px 28px; }
-        .project-thumbnail::before, .project-thumbnail::after { content: ''; position: absolute; z-index: -1; width: 83%; height: 70%; border: 1px solid #86b7e7; border-radius: 7px; transform: rotate(-6deg) skewX(-9deg); }
-        .project-thumbnail::before { background: #123451; top: 24%; left: 9%; }
-        .project-thumbnail::after { background: #306ca6; top: 14%; left: 6%; }
-        .project-thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; background: #f0f5fb; border: 1px solid #b7d9ff; border-radius: 4px; color: #112c4e; font-size: 14px; }
-        .project-content { padding: 28px; }
-        .project-title { font-size: 24px; font-weight: 550; letter-spacing: -.6px; }
-        .project-link { text-decoration: none; }
-        .project-link:hover { text-decoration: underline; }
-        .project-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-        .project-link:focus-visible::after { outline: 3px solid #c77c08; outline-offset: -5px; border-radius: 9px; }
-        .project-demo { position: relative; z-index: 2; display: block; width: fit-content; margin-top: 16px; font-size: 14px; color: #225d96; }
-        .project-date { font-size: 12px; color: var(--muted); margin-top: 10px; }
-        .project-description { margin-top: 16px; font-size: 15px; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-        .project-description.expanded, .testimonial-text.expanded { display: block; overflow: visible; -webkit-line-clamp: unset; }
-        .read-more-btn { position: relative; z-index: 2; display: inline-block; margin-top: 18px; padding: 5px 0; background: none; border: 0; color: #225d96; cursor: pointer; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
-        #expertise { background: var(--navy); color: #f8fbff; }
-        .expertise-cards-container { display: block; }
-        .expertise-card { border: 0; }
-        .category-title { font-size: 20px; font-weight: 500; }
-        .expertise-card > .category-title { margin-bottom: 22px; }
-        .certifications-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
-        .cert-card { border-top: 2px solid #6a95c7; padding: 22px 18px; background: #123451; border-radius: 0 0 6px 6px; }
-        .issuer-logo { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 16px; border-radius: 50%; background: white; border: 1px solid #d3dfec; }
-        .issuer-logo img { display: block; width: 44px; height: 44px; object-fit: contain; }
-        .cert-title { font-size: 17px; font-weight: 550; line-height: 1.5; }
-        .cert-issuer { font-size: 14px; color: var(--ice); margin-top: 16px; }
-        .cert-date { color: #a9c0db; font-size: 12px; margin-top: 5px; }
-        #testimonials { background: #e5eef8; }
-        .testimonials-grid { max-width: 85ch; }
-        .testimonial-card { position: relative; padding-left: 40px; border-left: 2px solid #7da2ce; }
-        .testimonial-quote { color: #4b78a7; font-family: Georgia, serif; font-size: 60px; height: 52px; line-height: 1; }
-        .testimonial-text { font-size: 18px; color: #344f70; line-height: 1.8; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
-        .testimonial-author { margin-top: 26px; display: flex; flex-direction: column; gap: 6px; }
-        .testimonial-name { font-size: 16px; font-weight: 600; }
-        .testimonial-title { color: var(--muted); font-size: 13px; }
-        #linktree { background: white; }
-        .linktree-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-        .link-card { display: flex; align-items: center; gap: 18px; padding: 22px 0; border-top: 1px solid var(--line); text-decoration: none; font-size: 17px; }
-        .link-card:hover { color: #225d96; text-decoration: underline; }
-        .link-card svg { width: 25px; height: 25px; flex-shrink: 0; }
-        .contact { background: var(--navy); color: #f8fbff; }
-        .contact .section-title { font-size: clamp(40px, 5vw, 62px); margin-bottom: 22px; }
-        .contact-subtitle { max-width: 55ch; color: #b5c7de; font-size: 18px; }
-        .contact-email { display: inline-flex; background: var(--ice); color: var(--navy); border-radius: 5px; text-decoration: none; padding: 15px 25px; margin-top: 30px; font-size: 15px; font-weight: 600; }
-        .contact-email:hover { background: #d8eaff; }
-        .site-footer { background: var(--navy); color: #93adc9; padding: 0 var(--gutter) 28px; font-size: 13px; display: flex; justify-content: space-between; gap: 20px; }
-        @media (max-width: 1050px) {
-            .hero-layout { gap: 35px; }
-            .platform-plane { padding: 22px; gap: 18px; }
-            .platform-plane strong { font-size: 23px; }
-            .platform-plane p { font-size: 12px; }
-            .platform-symbol { min-width: 28px; font-size: 28px; }
-            .site-nav { gap: 18px; }
-            .certifications-grid { grid-template-columns: 1fr 1fr; }
-            .cert-card:first-child { grid-column: 1 / -1; }
-        }
-        @media (max-width: 760px) {
-            .site-header { padding-top: 24px; }
-            .header-inner { align-items: flex-start; gap: 20px; padding-bottom: 24px; }
-            .brand { font-size: 18px; }
-            .brand-mark { width: 46px; height: 46px; }
-            .site-nav { font-size: 12px; gap: 10px 16px; justify-content: flex-end; max-width: 230px; }
-            .hero { padding-top: 42px; }
-            .hero-layout { grid-template-columns: 1fr; gap: 45px; padding-bottom: 30px; }
-            .hero h1 { font-size: clamp(49px, 10vw, 68px); letter-spacing: -2.8px; }
-            .hero-headline { font-size: 17px; }
-            .hero-role { margin-bottom: 22px; }
-            .platform-stack { height: 355px; width: 100%; max-width: 480px; margin: 0 auto; }
-            .platform-plane { min-height: 115px; padding: 20px; gap: 16px; }
-            .platform-plane.salesforce { top: 105px; }
-            .platform-plane.certinia { top: 210px; }
-            .hero-cta { gap: 14px 24px; }
-            .section { padding-top: 48px; padding-bottom: 48px; }
-            #about { grid-template-columns: 1fr; gap: 0; }
-            .section-title { margin-bottom: 28px; }
-            .timeline-content { display: block; }
-            .timeline-meta { margin-top: 12px; }
-            .timeline-description { margin-top: 18px; }
-            .timeline-item { padding-left: 25px; }
-            .timeline-title { font-size: 22px; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .project-content { padding: 24px; }
-            .project-title { font-size: 22px; }
-            .certifications-grid { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 12px; }
-            .cert-card {
-                display: grid;
-                grid-template-columns: auto minmax(0, 1fr);
-                align-content: center;
-                column-gap: 14px;
-                padding: 14px;
-            }
-            .issuer-logo { grid-row: span 3; align-self: center; margin-bottom: 0; }
-            .cert-title { font-size: 15px; line-height: 1.35; text-wrap: balance; }
-            .cert-issuer { margin-top: 4px; }
-            .cert-date { margin-top: 2px; }
-            .testimonial-card { padding-left: 24px; }
-            .testimonial-text { font-size: 16px; }
-            .linktree-grid { grid-template-columns: 1fr; gap: 10px; }
-            .site-footer { flex-wrap: wrap; }
-        }
-        @media (min-width: 371px) and (max-width: 440px) {
-            .brand { white-space: normal; line-height: 1.2; max-width: 134px; align-self: center; }
-        }
-        @media (max-width: 370px) {
-            .brand-mark { width: 40px; height: 40px; }
-            .header-inner { flex-direction: column; gap: 18px; }
-            .site-nav { justify-content: flex-start; max-width: none; }
-            .platform-plane { padding: 17px 14px; gap: 12px; }
-            .platform-plane strong { font-size: 21px; }
-            .platform-plane p { font-size: 11px; }
-            .platform-symbol { min-width: 22px; font-size: 24px; }
-            .cert-card { padding-inline: 10px; column-gap: 10px; }
-            .link-card { font-size: 15px; gap: 12px; }
-        }
-        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-        @media print {
-            .site-nav, .hero-actions, .hero-cta, .platform-stack, .read-more-btn, .skip-link { display: none; }
-            .cert-card { color: black; background: white; }
-            .hero-layout, #about, .timeline-content { display: block; }
-            .hero, .site-header, #expertise, .contact, .site-footer { background: white; color: black; }
-            .section { padding: 28px 0; }
-            .project-description, .testimonial-text { display: block; overflow: visible; }
-        }
-    </style>
-</head>
-<body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header"><div class="header-inner">
-        <a class="brand" href="#hero"><img class="brand-mark" src="images/sean-docherty.webp" width="60" height="60" alt="">Sean Docherty</a>
-        <nav class="site-nav" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a></nav>
-    </div></header>
+    <link rel="icon" href="images/folder.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="demos.js" defer=""></script>
+    <script src="portfolio.js" defer=""></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <nav class="jump" aria-label="Main navigation">
+      <a href="#projects">Projects</a><a href="#about">About</a
+      ><a href="#experience">Experience</a><a href="#expertise">Expertise</a
+      ><a href="#testimonials">Testimonials</a><a href="#linktree">Other work</a
+      ><a href="#contact">Contact</a>
+    </nav>
+    <header id="hero">
+      <a class="mark" href="#hero" aria-label="SD* — Sean Docherty home">SD*</a
+      ><a href="mailto:work.spectrum532@passmail.com">Email me</a>
+    </header>
     <main id="main">
-
-    <!-- ========== HERO SECTION ========== -->
-    <section class="hero" id="hero">
-        <div class="hero-layout">
-            <div class="hero-content">
-                <p class="hero-role">Senior Consultant · Certinia, Salesforce &amp; AI</p>
-                <h1>Complexity,<br>connected.</h1>
-                <p class="hero-headline">Transforming business challenges into intelligent solutions through Salesforce, AI enablement, and strategic consulting</p>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn">Discover my work</a>
-                    <a href="#experience" class="hero-text-link">My experience</a>
-                </div>
-            </div>
-            <div class="platform-stack" role="img" aria-label="Three connected areas of practice: Applied intelligence for AI agents, MCP and thoughtful automation; Salesforce platform design, configuration and integrations; Certinia PSA, analytics and services operations.">
-                <div class="platform-plane ai" aria-hidden="true"><span class="platform-symbol">✳</span><div><strong>Applied intelligence</strong><p>AI agents, MCP &amp; thoughtful automation</p></div></div>
-                <div class="platform-plane salesforce" aria-hidden="true"><span class="platform-symbol">⌘</span><div><strong>Salesforce</strong><p>Platform design, configuration &amp; integrations</p></div></div>
-                <div class="platform-plane certinia" aria-hidden="true"><span class="platform-symbol">◇</span><div><strong>Certinia</strong><p>PSA, analytics &amp; services operations</p></div></div>
-            </div>
+      <h1>Sean Docherty</h1>
+      <div class="intro">
+        <div>
+          <strong>Senior Consultant</strong><span>Deloitte · 2026–present</span>
         </div>
-        <nav class="hero-cta" aria-label="Explore the portfolio">
-                <a href="#experience">View My Experience</a>
-                <a href="#projects">Explore My Projects</a>
-                <a href="#expertise">View My Expertise</a>
-                <a href="#testimonials">Read Testimonials</a>
-                <a href="#linktree">See My Other Work</a>
-                <a href="#contact">Get In Touch</a>
-            </nav>
-    </section>
-
-    <!-- ========== PROJECT SHOWCASE ========== -->
-    <section class="section" id="projects">
-        <h2 class="section-title">My Personal Projects</h2>
-        <p class="section-intro">Thinking, made tangible. Independent tools exploring privacy, automation, and intelligence.</p>
-        <div class="projects-grid">
-            <!-- Time MCP -->
-            <div class="project-card">
-                    <div class="project-thumbnail"><img src="images/projects/time-mcp.svg" alt="Concept illustration of AI tools connecting through a time server to timezone-aware context" loading="lazy" decoding="async" width="960" height="480"></div>
-                    <div class="project-content">
-                        <h3 class="project-title"><a href="https://github.com/DochertyDev/time-mcp" class="project-link" target="_blank" rel="noopener noreferrer">Time MCP</a></h3>
-                        <p class="project-date">Nov 2025</p>
-                        <p id="project-description-1" class="project-description expanded">Developed a lightweight MCP server to provide system time access for LLM applications like Claude and Gemini CLI. Real-time and timezone-aware data enables contextually accurate outputs for scheduling, logging, and automation. Supports integration of time-based features across diverse use cases.</p>
-                        <button type="button" class="read-more-btn" hidden aria-expanded="true" aria-controls="project-description-1">Read More</button>
-                    </div>
-            </div>
-
-            <!-- Gemini-CLI-Custom-Commands -->
-            <div class="project-card">
-                    <div class="project-thumbnail"><img src="images/projects/gemini-commands.svg" alt="Concept illustration of slash commands organized into reusable development workflows" loading="lazy" decoding="async" width="960" height="480"></div>
-                    <div class="project-content">
-                        <h3 class="project-title"><a href="https://github.com/DochertyDev/Gemini-CLI-Custom-Commands" class="project-link" target="_blank" rel="noopener noreferrer">Gemini CLI Custom Commands</a></h3>
-                        <p class="project-date">Oct 2025</p>
-                        <p id="project-description-2" class="project-description expanded">Created a collection of custom slash commands to extend the functionality of Gemini CLI, designed to streamline common development workflows. The command categories include build, design, documentation, fix, and visualization.</p>
-                        <button type="button" class="read-more-btn" hidden aria-expanded="true" aria-controls="project-description-2">Read More</button>
-                    </div>
-            </div>
-
-            <!-- RedactFlow -->
-            <div class="project-card">
-                    <div class="project-thumbnail"><img src="images/projects/redactflow.svg" alt="Concept illustration of local document anonymization, token mapping, and restoration" loading="lazy" decoding="async" width="960" height="480"></div>
-                    <div class="project-content">
-                        <h3 class="project-title"><a href="https://github.com/DochertyDev/Redact-Flow" class="project-link" target="_blank" rel="noopener noreferrer">RedactFlow</a></h3>
-                        <p class="project-date">Oct 2025</p>
-                        <p id="project-description-3" class="project-description expanded">Designed a local web app using Microsoft Presidio to tokenize and anonymize sensitive documents for secure LLM processing. Enables offline restoration of original data via token mapping, ensuring privacy without cloud exposure.</p>
-                        <button type="button" class="read-more-btn" hidden aria-expanded="true" aria-controls="project-description-3">Read More</button>
-                    </div>
-            </div>
-
-            <!-- Double Spend Problem Simulator -->
-            <div class="project-card">
-                    <div class="project-thumbnail"><img src="images/projects/banking-simulator.svg" alt="Concept illustration of deposits and lending cycles in fractional-reserve banking" loading="lazy" decoding="async" width="960" height="480"></div>
-                    <div class="project-content">
-                        <h3 class="project-title"><a href="https://github.com/DochertyDev/Double-Spend-Problem-Simulator" class="project-link" target="_blank" rel="noopener noreferrer">Double Spend Problem Simulator</a></h3>
-                        <p class="project-date">Sep 2025</p>
-                        <p id="project-description-4" class="project-description expanded">Developed an interactive web app to simulate money creation in fractional-reserve banking. Users can adjust parameters like reserve ratio and deposit amount to observe how loans and deposits evolve across cycles. Features include animated flow diagrams, detailed tables, and dynamic graphs to visualize system-wide effects. Built with D3.js and Chart.js for responsive, data-driven visualizations.</p>
-                        <button type="button" class="read-more-btn" hidden aria-expanded="true" aria-controls="project-description-4">Read More</button>
-                    </div>
-            </div>
-
-            <!-- Password Generator -->
-            <div class="project-card">
-                    <div class="project-thumbnail"><img src="images/projects/password-generator.svg" alt="Concept illustration of words, numbers, and symbols combining into an example password" loading="lazy" decoding="async" width="960" height="480"></div>
-                    <div class="project-content">
-                        <h3 class="project-title"><a href="https://github.com/DochertyDev/Password-Generator" class="project-link" target="_blank" rel="noopener noreferrer">Password Generator</a></h3>
-                        <p class="project-date">Sep 2025</p>
-                        <p id="project-description-5" class="project-description expanded">Built a retro-styled web app for generating secure, memorable passwords using customizable word-number-symbol combinations. Leverages cryptographically secure randomness and real-time strength indicators. Designed with a responsive, terminal-inspired UI and smooth animations for an engaging, mobile-friendly experience.</p>
-                        <button type="button" class="read-more-btn" hidden aria-expanded="true" aria-controls="project-description-5">Read More</button>
-                    </div>
-            </div>
-
-            <!-- Salesforce Barcode Scanner -->
-            <div class="project-card">
-                    <div class="project-thumbnail"><img src="images/projects/salesforce-scanner.svg" alt="Concept illustration of asset QR generation, mobile scanning, and Salesforce record updates" loading="lazy" decoding="async" width="960" height="480"></div>
-                    <div class="project-content">
-                        <h3 class="project-title"><a href="https://github.com/DochertyDev/Salesforce-Barcode-Scanner" class="project-link" target="_blank" rel="noopener noreferrer">Salesforce Barcode Scanner</a></h3>
-                        <p class="project-date">Aug-Sep 2025</p>
-                        <p id="project-description-6" class="project-description expanded">Implemented QR code generation and mobile barcode scanning for Salesforce Assets, enabling bulk updates via Screen Flows. Streamlined onsite data capture and maintenance logging, with scalable functionality for metadata-driven automation across diverse use cases.</p>
-                        <button type="button" class="read-more-btn" hidden aria-expanded="true" aria-controls="project-description-6">Read More</button>
-                    </div>
-            </div>
-            <div class="project-card">
-                    <div class="project-thumbnail"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNDgwIj48cmVjdCB3aWR0aD0iOTYwIiBoZWlnaHQ9IjQ4MCIgZmlsbD0iIzA5MWQzOCIvPjx0ZXh0IHg9IjUwIiB5PSI2NSIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiIGZpbGw9IiNkOGVhZmYiPlByb21wdFZhdWx0PC90ZXh0Pjx0ZXh0IHg9IjUwIiB5PSIxMDUiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmaWxsPSIjOWNiYmRjIj5Gcm9tIGEgcmV1c2FibGUgcHJvbXB0IHRvIGEgcmVwZWF0YWJsZSB3b3JrZmxvdzwvdGV4dD48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNCA5MCAyNzApIj48cmVjdCB4PSI5MCIgeT0iMjcwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9Ijk1IiByeD0iMTAiIGZpbGw9IiMxMjM0NTEiIHN0cm9rZT0iIzg2YjdlNyIvPjx0ZXh0IHg9IjExNSIgeT0iMzA2IiBmb250LWZhbWlseT0iU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZmlsbD0iI2YwZjVmYiI+UnVuIGEgd29ya2Zsb3c8L3RleHQ+PHRleHQgeD0iMTE1IiB5PSIzMzkiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmaWxsPSIjZDhlYWZmIj5EcmFmdCDihpIgUmV2aWV3IOKGkiBSZWZpbmU8L3RleHQ+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKC00IDEzMCAyMDApIj48cmVjdCB4PSIxMzAiIHk9IjIwMCIgd2lkdGg9IjY0MCIgaGVpZ2h0PSI5NSIgcng9IjEwIiBmaWxsPSIjMzA2Y2E2IiBzdHJva2U9IiM4NmI3ZTciLz48dGV4dCB4PSIxNTUiIHk9IjIzNiIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZpbGw9IiNmMGY1ZmIiPkZpbGwgdGhlIHZhcmlhYmxlczwvdGV4dD48dGV4dCB4PSIxNTUiIHk9IjI2OSIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiNkOGVhZmYiPnsgdG9waWMgfSAgICAgeyBhdWRpZW5jZSB9PC90ZXh0PjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNCAxNzAgMTMwKSI+PHJlY3QgeD0iMTcwIiB5PSIxMzAiIHdpZHRoPSI2NDAiIGhlaWdodD0iOTUiIHJ4PSIxMCIgZmlsbD0iI2I3ZDlmZiIgc3Ryb2tlPSIjODZiN2U3Ii8+PHRleHQgeD0iMTk1IiB5PSIxNjYiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmaWxsPSIjMTEyYzRlIj5DaG9vc2UgYSBwcm9tcHQ8L3RleHQ+PHRleHQgeD0iMTk1IiB5PSIxOTkiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTEyYzRlIj5BIGxpYnJhcnkgZm9yIGlkZWFzIHlvdSB1c2UgYWdhaW48L3RleHQ+PC9nPjwvc3ZnPg==" alt="Illustration of PromptVault prompt selection, template variables, and an ordered drafting workflow" loading="lazy" decoding="async" width="960" height="480"></div>
-                    <div class="project-content">
-                        <h3 class="project-title"><a href="https://github.com/DochertyDev/PromptVault" class="project-link" target="_blank" rel="noopener noreferrer">PromptVault</a></h3>
-                        <p id="project-description-7" class="project-description expanded">A browser-based workspace for organizing AI prompts with categories, tags, variable templates, and reusable multi-step workflows. Prompts stay in local browser storage, with import and export for portability.</p>
-                        <button type="button" class="read-more-btn" hidden aria-expanded="true" aria-controls="project-description-7">Read More</button>
-                        <a class="project-demo" href="https://dochertydev.github.io/PromptVault/" target="_blank" rel="noopener noreferrer">Open PromptVault demo</a>
-                    </div>
-            </div>
-
-            <div class="project-card">
-                    <div class="project-thumbnail"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNDgwIj48cmVjdCB3aWR0aD0iOTYwIiBoZWlnaHQ9IjQ4MCIgZmlsbD0iIzA5MWQzOCIvPjx0ZXh0IHg9IjUwIiB5PSI2NSIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiIGZpbGw9IiNkOGVhZmYiPlRyYXZlbFJhbmtlcjwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMTA1IiBmb250LWZhbWlseT0iU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzljYmJkYyI+UmFuayBkZXN0aW5hdGlvbnMuIEZpbmQgYSBtYXRjaC4gUmVtZW1iZXIgdGhlIHRyaXAuPC90ZXh0PjxyZWN0IHg9IjkwIiB5PSIxNDUiIHdpZHRoPSI3ODAiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjMTIzNDUxIiBzdHJva2U9IiMzMDZjYTYiLz48cmVjdCB4PSI5MCIgeT0iMTQ1IiB3aWR0aD0iNjgiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjYjdkOWZmIi8+PHRleHQgeD0iMTEyIiB5PSIxODkiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmaWxsPSIjMTEyYzRlIj5TPC90ZXh0PjxyZWN0IHg9IjE4MCIgeT0iMTU1IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iIzMwNmNhNiIvPjx0ZXh0IHg9IjIwMiIgeT0iMTg3IiBmb250LWZhbWlseT0iU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iI2Q4ZWFmZiI+TW91bnRhaW5zPC90ZXh0PjxyZWN0IHg9IjkwIiB5PSIyMzAiIHdpZHRoPSI3ODAiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjMTIzNDUxIiBzdHJva2U9IiMzMDZjYTYiLz48cmVjdCB4PSI5MCIgeT0iMjMwIiB3aWR0aD0iNjgiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjYjdkOWZmIi8+PHRleHQgeD0iMTEyIiB5PSIyNzQiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmaWxsPSIjMTEyYzRlIj5BPC90ZXh0PjxyZWN0IHg9IjE4MCIgeT0iMjQwIiB3aWR0aD0iMzcwIiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iIzMwNmNhNiIvPjx0ZXh0IHg9IjIwMiIgeT0iMjcyIiBmb250LWZhbWlseT0iU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iI2Q4ZWFmZiI+Q29hc3Q8L3RleHQ+PHJlY3QgeD0iOTAiIHk9IjMxNSIgd2lkdGg9Ijc4MCIgaGVpZ2h0PSI2OCIgcng9IjgiIGZpbGw9IiMxMjM0NTEiIHN0cm9rZT0iIzMwNmNhNiIvPjxyZWN0IHg9IjkwIiB5PSIzMTUiIHdpZHRoPSI2OCIgaGVpZ2h0PSI2OCIgcng9IjgiIGZpbGw9IiNiN2Q5ZmYiLz48dGV4dCB4PSIxMTIiIHk9IjM1OSIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMxMTJjNGUiPkI8L3RleHQ+PHJlY3QgeD0iMTgwIiB5PSIzMjUiIHdpZHRoPSIyNjAiIGhlaWdodD0iNDgiIHJ4PSI2IiBmaWxsPSIjMzA2Y2E2Ii8+PHRleHQgeD0iMjAyIiB5PSIzNTciIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSIjZDhlYWZmIj5DaXR5PC90ZXh0Pjx0ZXh0IHg9IjkwIiB5PSI0MzMiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmaWxsPSIjOWNiYmRjIj5JbGx1c3RyYXRpdmUgZGVzdGluYXRpb25zPC90ZXh0Pjwvc3ZnPg==" alt="Illustration of TravelRanker destination tiers with example mountains, coast, and city rankings" loading="lazy" decoding="async" width="960" height="480"></div>
-                    <div class="project-content">
-                        <h3 class="project-title"><a href="https://github.com/DochertyDev/TravelRanker" class="project-link" target="_blank" rel="noopener noreferrer">TravelRanker</a></h3>
-                        <p id="project-description-8" class="project-description expanded">A client-side travel planner for ranking destinations in a tier list, matching trips by distance and season, and recording travel history. Rankings and trip records are saved in the browser.</p>
-                        <button type="button" class="read-more-btn" hidden aria-expanded="true" aria-controls="project-description-8">Read More</button>
-                        <a class="project-demo" href="https://dochertydev.github.io/TravelRanker/" target="_blank" rel="noopener noreferrer">Open TravelRanker demo</a>
-                    </div>
-            </div>
-
-            <div class="project-card">
-                    <div class="project-thumbnail"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNDgwIj48cmVjdCB3aWR0aD0iOTYwIiBoZWlnaHQ9IjQ4MCIgZmlsbD0iIzA5MWQzOCIvPjx0ZXh0IHg9IjUwIiB5PSI2NSIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiIGZpbGw9IiNkOGVhZmYiPlNhbGVzZm9yY2UgQ1JNIEFuYWx5dGljczwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMTA1IiBmb250LWZhbWlseT0iU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzljYmJkYyI+RGF0YSBwcmVwYXJhdGlvbiBjb25uZWN0ZWQgdG8gdXNhYmxlIGRhc2hib2FyZHM8L3RleHQ+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTUgMTAwIDI4MCkiPjxyZWN0IHg9IjEwMCIgeT0iMjgwIiB3aWR0aD0iMzUwIiBoZWlnaHQ9IjE0MCIgcng9IjkiIGZpbGw9IiMxMjM0NTEiIHN0cm9rZT0iIzg2YjdlNyIvPjx0ZXh0IHg9IjEyMCIgeT0iMzE2IiBmb250LWZhbWlseT0iU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZmlsbD0iI2YwZjVmYiI+RGF0YXNldHM8L3RleHQ+PHBhdGggZD0iTTEyNCAzNDUgSDQwMCIgc3Ryb2tlPSIjODZiN2U3IiBzdHJva2Utd2lkdGg9IjgiLz48cGF0aCBkPSJNMTI0IDM2NyBIMzY1IiBzdHJva2U9IiM4NmI3ZTciIHN0cm9rZS13aWR0aD0iOCIvPjxwYXRoIGQ9Ik0xMjQgMzg5IEgzMzAiIHN0cm9rZT0iIzg2YjdlNyIgc3Ryb2tlLXdpZHRoPSI4Ii8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKC01IDMwMCAyMTApIj48cmVjdCB4PSIzMDAiIHk9IjIxMCIgd2lkdGg9IjM1MCIgaGVpZ2h0PSIxNDAiIHJ4PSI5IiBmaWxsPSIjMzA2Y2E2IiBzdHJva2U9IiM4NmI3ZTciLz48dGV4dCB4PSIzMjAiIHk9IjI0NiIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZpbGw9IiNmMGY1ZmIiPlJlY2lwZXM8L3RleHQ+PHBhdGggZD0iTTMyNCAyNzUgSDYwMCIgc3Ryb2tlPSIjODZiN2U3IiBzdHJva2Utd2lkdGg9IjgiLz48cGF0aCBkPSJNMzI0IDI5NyBINTY1IiBzdHJva2U9IiM4NmI3ZTciIHN0cm9rZS13aWR0aD0iOCIvPjxwYXRoIGQ9Ik0zMjQgMzE5IEg1MzAiIHN0cm9rZT0iIzg2YjdlNyIgc3Ryb2tlLXdpZHRoPSI4Ii8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKC01IDUwMCAxNDApIj48cmVjdCB4PSI1MDAiIHk9IjE0MCIgd2lkdGg9IjM1MCIgaGVpZ2h0PSIxNDAiIHJ4PSI5IiBmaWxsPSIjYjdkOWZmIiBzdHJva2U9IiM4NmI3ZTciLz48dGV4dCB4PSI1MjAiIHk9IjE3NiIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZpbGw9IiMxMTJjNGUiPkRhc2hib2FyZHM8L3RleHQ+PHBhdGggZD0iTTUyNCAyNTIgTDU4NSAyMjggNjQ1IDIzOCA3MTAgMjAwIDgwMCAxOTIiIHN0cm9rZT0iIzIyNWQ5NiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg==" alt="Illustration of CRM Analytics datasets flowing through recipes into a dashboard chart" loading="lazy" decoding="async" width="960" height="480"></div>
-                    <div class="project-content">
-                        <h3 class="project-title"><a href="https://github.com/DochertyDev/Salesforce-CRM-Analytics" class="project-link" target="_blank" rel="noopener noreferrer">Salesforce CRM Analytics</a></h3>
-                        <p id="project-description-9" class="project-description expanded">A collection of CRM Analytics recipes and dashboard definitions covering opportunity teams, sales data preparation, and NHL statistics. Includes import instructions; running the dashboards requires a Salesforce CRM Analytics environment.</p>
-                        <button type="button" class="read-more-btn" hidden aria-expanded="true" aria-controls="project-description-9">Read More</button>
-                    </div>
-            </div>
-
+        <p>
+          I help teams plan, deliver and measure client work with Certinia and
+          Salesforce.
+        </p>
+      </div>
+      <details class="folder" id="experience">
+        <summary>
+          <span>Work</span>
+          <h2>Experience</h2>
+        </summary>
+        <div class="contents">
+          <article>
+            <h3>Senior Consultant</h3>
+            <strong>Deloitte • Hybrid • Jan 2026 - Current</strong>
+            <ul class="timeline-description">
+              <li>
+                Facilitate client workshops and discovery to gather requirements
+                across Certinia PSA, Services Estimator, Customer Success Cloud,
+                Analytics, and the Salesforce platform
+              </li>
+              <li>
+                Translate business needs into solution architectures that align
+                Certinia products, Salesforce capabilities, and integrations
+                with client processes
+              </li>
+              <li>
+                Lead project teams and coordinate implementation planning,
+                testing, and rollout with client stakeholders and delivery
+                contributors
+              </li>
+              <li>
+                Delegate configuration while staying hands-on with Salesforce
+                and Certinia setup, integrations, and analytics to validate
+                solution designs
+              </li>
+            </ul>
+          </article>
+          <article>
+            <h3>Solutions Consultant</h3>
+            <strong>Diabsolut • Remote • Feb 2023 - Jul 2025</strong>
+            <ul class="timeline-description">
+              <li>
+                Led discovery calls, product demonstrations, and scoping
+                sessions for client opportunities, translating complex business
+                requirements into actionable solutions
+              </li>
+              <li>
+                Configured comprehensive proof-of-concept demonstrations on
+                Salesforce &amp; Certinia applications, showcasing tangible
+                value to partners and prospective clients
+              </li>
+              <li>
+                Collaborated with solution architects and development teams to
+                validate technical feasibility and ensure business requirements
+                aligned with scalable designs
+              </li>
+              <li>
+                Designed and built internal KPI dashboards and business
+                intelligence reports, enabling executive stakeholders to make
+                data-driven strategic decisions
+              </li>
+              <li>
+                Created implementation service estimates and delivered proposal
+                walkthroughs, supporting sales cycles and handoff to service
+                delivery teams
+              </li>
+            </ul>
+          </article>
+          <article>
+            <h3>Associate Solutions Consultant</h3>
+            <strong>Diabsolut • Remote • Jul 2022 - Feb 2023</strong>
+            <ul class="timeline-description">
+              <li>
+                Consulted with clients during pre-sales cycles to determine
+                optimal tooling and implementation strategies tailored to their
+                unique needs
+              </li>
+              <li>
+                Supported process improvement initiatives by documenting
+                detailed business requirements, creating process flow diagrams,
+                and identifying automation opportunities
+              </li>
+              <li>
+                Facilitated cross-departmental collaboration to gather
+                requirements and translate business objectives into technical
+                specifications
+              </li>
+              <li>
+                Delivered customized product demonstrations and training
+                sessions to external clients, partners, and internal teams,
+                accelerating adoption and understanding
+              </li>
+            </ul>
+          </article>
+          <article>
+            <h3>IT Knowledge Intern</h3>
+            <strong>UPS • Moncton, NB • Aug 2021 - Dec 2021</strong>
+            <ul class="timeline-description">
+              <li>
+                Supported enterprise-wide system migration from legacy Document
+                Management System to modern Salesforce Knowledge platform
+              </li>
+              <li>
+                Conducted data validation activities to ensure accuracy,
+                completeness, and business continuity during technology
+                transitions
+              </li>
+            </ul>
+          </article>
+          <details id="about">
+            <summary>About me</summary>
+            <p>Senior Consultant · Certinia, Salesforce &amp; AI</p>
+            <img
+              src="images/sean-docherty.webp"
+              alt="Sean Docherty"
+              width="96"
+              height="96"
+              loading="lazy"
+            />
+            <p>
+              I believe technology should empower, not complicate. My journey
+              into <strong>Salesforce, AI solutions, and technology</strong> all
+              started with curiosity and questions. "How does it work?", "What
+              does it do?", and "Who does it benefit?". These are questions I
+              have been asking myself nearly my entire life, constantly
+              replacing the "it" with new variables.
+            </p>
+            <p>
+              Since starting as an Associate Solutions Consultant in 2022, I've
+              progressed to <strong>Senior Consultant</strong>. My work bridges
+              technical possibilities and business realities, translating ideas
+              into practical Salesforce and Certinia solutions that deliver
+              value.
+            </p>
+            <p>
+              What drives me most is staying on top of the fast-moving tech
+              landscape, researching emerging tools and frameworks, applying
+              them, and simplifying the concepts for unfamiliar audiences. The
+              moment a client sees their vision come to life in a demo, or when
+              a custom dashboard reveals insights they never knew existed. I
+              thrive on continuous learning, whether it's mastering the latest
+              Salesforce AI capabilities like Agentforce, building
+              privacy-focused tools like my personal RedactFlow project, or
+              exploring cutting-edge technologies like Model Context Protocol.
+            </p>
+            <p>
+              When I'm not thinking about solutions or configuring Salesforce
+              environments, you'll find me experimenting with new AI frameworks,
+              working on open-source projects, or helping others understand how
+              intelligent automation can transform their workflows.
+            </p>
+            <p>
+              I'm always excited to discuss new opportunities, collaborate on
+              innovative projects, or simply chat about the latest in AI.
+            </p>
+          </details>
         </div>
-    </section>
+      </details>
+      <details class="folder" id="projects" open="">
+        <summary>
+          <span>Builds</span>
+          <h2>Personal projects</h2>
+        </summary>
+        <div class="contents">
+          <div class="projects">
+            <article data-label="RedactFlow" data-demo="redact">
+              <div>
+                <h3>RedactFlow</h3>
+                <p>
+                  Hide sensitive details before sharing a document with AI.
+                  Restore them locally afterward.
+                </p>
+                <a
+                  href="https://github.com/DochertyDev/Redact-Flow"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >View on GitHub</a
+                >
 
-    <!-- ========== ABOUT SECTION ========== -->
-    <section class="section" id="about">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-            <p>I believe technology should empower, not complicate. My journey into <strong>Salesforce, AI solutions, and technology</strong> all started with curiosity and questions. "How does it work?", "What does it do?", and "Who does it benefit?". These are questions I have been asking myself nearly my entire life, constantly replacing the "it" with new variables.</p>
-            <p>Since starting as an Associate Solutions Consultant in 2022, I've progressed to <strong>Senior Consultant</strong>. My work bridges technical possibilities and business realities, translating ideas into practical Salesforce and Certinia solutions that deliver value.</p>
-            <p>What drives me most is staying on top of the fast-moving tech landscape, researching emerging tools and frameworks, applying them, and simplifying the concepts for unfamiliar audiences. The moment a client sees their vision come to life in a demo, or when a custom dashboard reveals insights they never knew existed. I thrive on continuous learning, whether it's mastering the latest Salesforce AI capabilities like Agentforce, building privacy-focused tools like my personal RedactFlow project, or exploring cutting-edge technologies like Model Context Protocol.</p>
-            <p>When I'm not thinking about solutions or configuring Salesforce environments, you'll find me experimenting with new AI frameworks, working on open-source projects, or helping others understand how intelligent automation can transform their workflows.</p>
+                <details id="project-description-3">
+                  <summary>Project details</summary>
+                  Oct 2025
+                  <p>
+                    Designed a local web app using Microsoft Presidio to
+                    tokenize and anonymize sensitive documents for secure LLM
+                    processing. Enables offline restoration of original data via
+                    token mapping, ensuring privacy without cloud exposure.
+                  </p>
+                </details>
+              </div>
+              <img
+                src="images/projects/redactflow.svg"
+                alt="Concept illustration of local document anonymization, token mapping, and restoration"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="480"
+              />
+            </article>
+            <article data-label="Time MCP" data-demo="time">
+              <div>
+                <h3>Time MCP</h3>
+                <p>
+                  Give an AI assistant timezone-aware context for scheduling and
+                  logging.
+                </p>
+                <a
+                  href="https://github.com/DochertyDev/time-mcp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >View on GitHub</a
+                >
+
+                <details id="project-description-1">
+                  <summary>Project details</summary>
+                  Nov 2025
+                  <p>
+                    Developed a lightweight MCP server to provide system time
+                    access for LLM applications like Claude and Gemini CLI.
+                    Real-time and timezone-aware data enables contextually
+                    accurate outputs for scheduling, logging, and automation.
+                    Supports integration of time-based features across diverse
+                    use cases.
+                  </p>
+                </details>
+              </div>
+              <img
+                src="images/projects/time-mcp.svg"
+                alt="Concept illustration of AI tools connecting through a time server to timezone-aware context"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="480"
+              />
+            </article>
+            <article data-label="Gemini CLI" data-demo="commands">
+              <div>
+                <h3>Gemini CLI Custom Commands</h3>
+                <p>
+                  Turn repeated development tasks into custom slash commands.
+                </p>
+                <a
+                  href="https://github.com/DochertyDev/Gemini-CLI-Custom-Commands"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >View on GitHub</a
+                >
+
+                <details id="project-description-2">
+                  <summary>Project details</summary>
+                  Oct 2025
+                  <p>
+                    Created a collection of custom slash commands to extend the
+                    functionality of Gemini CLI, designed to streamline common
+                    development workflows. The command categories include build,
+                    design, documentation, fix, and visualization.
+                  </p>
+                </details>
+              </div>
+              <img
+                src="images/projects/gemini-commands.svg"
+                alt="Concept illustration of slash commands organized into reusable development workflows"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="480"
+              />
+            </article>
+            <article data-label="Salesforce" data-demo="scanner">
+              <div>
+                <h3>Salesforce Barcode Scanner</h3>
+                <p>
+                  Scan Salesforce assets for bulk updates and maintenance
+                  logging.
+                </p>
+                <a
+                  href="https://github.com/DochertyDev/Salesforce-Barcode-Scanner"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >View on GitHub</a
+                >
+
+                <details id="project-description-6">
+                  <summary>Project details</summary>
+                  Aug-Sep 2025
+                  <p>
+                    Implemented QR code generation and mobile barcode scanning
+                    for Salesforce Assets, enabling bulk updates via Screen
+                    Flows. Streamlined onsite data capture and maintenance
+                    logging, with scalable functionality for metadata-driven
+                    automation across diverse use cases.
+                  </p>
+                </details>
+              </div>
+              <img
+                src="images/projects/salesforce-scanner.svg"
+                alt="Concept illustration of asset QR generation, mobile scanning, and Salesforce record updates"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="480"
+              />
+            </article>
+            <article data-label="Double Spend">
+              <div>
+                <h3>Double Spend Problem Simulator</h3>
+                <p>
+                  Explore how deposits and loans change as you adjust the
+                  reserve ratio.
+                </p>
+                <a
+                  href="https://github.com/DochertyDev/Double-Spend-Problem-Simulator"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >View on GitHub</a
+                >
+
+                <details id="project-description-4">
+                  <summary>Project details</summary>
+                  Sep 2025
+                  <p>
+                    Developed an interactive web app to simulate money creation
+                    in fractional-reserve banking. Users can adjust parameters
+                    like reserve ratio and deposit amount to observe how loans
+                    and deposits evolve across cycles. Features include animated
+                    flow diagrams, detailed tables, and dynamic graphs to
+                    visualize system-wide effects. Built with D3.js and Chart.js
+                    for responsive, data-driven visualizations.
+                  </p>
+                </details>
+              </div>
+              <img
+                src="images/projects/banking-simulator.svg"
+                alt="Concept illustration of deposits and lending cycles in fractional-reserve banking"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="480"
+              />
+            </article>
+            <article data-label="Passwords">
+              <div>
+                <h3>Password Generator</h3>
+                <p>
+                  Generate memorable passwords with customizable words, numbers
+                  and symbols.
+                </p>
+                <a
+                  href="https://github.com/DochertyDev/Password-Generator"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >View on GitHub</a
+                >
+
+                <details id="project-description-5">
+                  <summary>Project details</summary>
+                  Sep 2025
+                  <p>
+                    Built a retro-styled web app for generating secure,
+                    memorable passwords using customizable word-number-symbol
+                    combinations. Leverages cryptographically secure randomness
+                    and real-time strength indicators. Designed with a
+                    responsive, terminal-inspired UI and smooth animations for
+                    an engaging, mobile-friendly experience.
+                  </p>
+                </details>
+              </div>
+              <img
+                src="images/projects/password-generator.svg"
+                alt="Concept illustration of words, numbers, and symbols combining into an example password"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="480"
+              />
+            </article>
+            <article data-label="PromptVault">
+              <div>
+                <h3>PromptVault</h3>
+                <p>
+                  Organize prompts, reusable templates and workflows in your
+                  browser.
+                </p>
+                <a
+                  href="https://github.com/DochertyDev/PromptVault"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >View on GitHub</a
+                >
+                <a
+                  class="project-demo"
+                  href="https://dochertydev.github.io/PromptVault/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Open PromptVault demo</a
+                >
+                <details id="project-description-7">
+                  <summary>Project details</summary>
+                  <p>
+                    A browser-based workspace for organizing AI prompts with
+                    categories, tags, variable templates, and reusable
+                    multi-step workflows. Prompts stay in local browser storage,
+                    with import and export for portability.
+                  </p>
+                </details>
+              </div>
+              <img
+                src="images/projects/promptvault.svg"
+                alt="Illustration of PromptVault prompt selection, template variables, and an ordered drafting workflow"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="480"
+              />
+            </article>
+            <article data-label="TravelRanker">
+              <div>
+                <h3>TravelRanker</h3>
+                <p>
+                  Rank destinations, match trips by distance and season, and
+                  record travel history.
+                </p>
+                <a
+                  href="https://github.com/DochertyDev/TravelRanker"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >View on GitHub</a
+                >
+                <a
+                  class="project-demo"
+                  href="https://dochertydev.github.io/TravelRanker/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Open TravelRanker demo</a
+                >
+                <details id="project-description-8">
+                  <summary>Project details</summary>
+                  <p>
+                    A client-side travel planner for ranking destinations in a
+                    tier list, matching trips by distance and season, and
+                    recording travel history. Rankings and trip records are
+                    saved in the browser.
+                  </p>
+                </details>
+              </div>
+              <img
+                src="images/projects/travelranker.svg"
+                alt="Illustration of TravelRanker destination tiers with example mountains, coast, and city rankings"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="480"
+              />
+            </article>
+            <article data-label="CRM Analytics">
+              <div>
+                <h3>Salesforce CRM Analytics</h3>
+                <p>
+                  Explore Salesforce recipes and dashboards for sales data and
+                  NHL statistics.
+                </p>
+                <a
+                  href="https://github.com/DochertyDev/Salesforce-CRM-Analytics"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >View on GitHub</a
+                >
+
+                <details id="project-description-9">
+                  <summary>Project details</summary>
+                  <p>
+                    A collection of CRM Analytics recipes and dashboard
+                    definitions covering opportunity teams, sales data
+                    preparation, and NHL statistics. Includes import
+                    instructions; running the dashboards requires a Salesforce
+                    CRM Analytics environment.
+                  </p>
+                </details>
+              </div>
+              <img
+                src="images/projects/salesforce-crm-analytics.svg"
+                alt="Illustration of CRM Analytics datasets flowing through recipes into a dashboard chart"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="480"
+              />
+            </article>
+          </div>
         </div>
-    </section>
-
-    <!-- ========== EXPERIENCE SECTION (TIMELINE) ========== -->
-    <section class="section" id="experience">
-        <h2 class="section-title">Professional Journey</h2>
-        <div class="timeline">
-            <!-- Senior Consultant -->
-            <div class="timeline-item">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <h3 class="timeline-title">Senior Consultant</h3>
-                    <div class="timeline-meta">
-                        <span class="timeline-company"><span class="employer-logo" aria-hidden="true"><img class="deloitte-icon" src="data:image/x-icon;base64,AAABAAQAQEAAAAEAIAAoQAAARgAAACAgAAABACAAKBAAAG5AAAAYGAAAAQAgACgJAACWUAAAEBAAAAEAIAAoBAAAvlkAACgAAABAAAAAgAAAAAEAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+fn5//n5+f/5+fn/+fn5//n5+f/5+fn/+fn5//n5+f/5+fn/+fn5//n5+f/5+fn/+fn5//n5+f/6Ojo/+vr6//wMDA/9vb2//4+Pj////////////////////////////////////////////////////////////////////////////////////////////l9/H/gNm5/z7ElP8kvYb/J76I/03Jnf+b4cj/9/37////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AwMD/ysrK/9fX1//o6Oj/+vr6/////////////////////////////////////////////////////////////////+36df/LL+K/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/0XHmP/g9u7//////////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8DAwP/TU1N/7S0tP/+/v7////////////////////////////////////////////L7+L/Jr2H/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/P8WV//T8+f////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/Nzc3/8DAwP//////////////////////////////////////TMmc/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf+Q3cL/////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ampq//b29v//////////////////////3/Xt/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/QsaX/////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP82Njb/5+fn/////////////////7/s3P8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/yS9hv////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yMjI//o6Oj////////////E7d7/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf8pvon/////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/LS0t//T09P//////7/r2/yW9h/8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/Vsyi/////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP9gYGD///////////9z1LH/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/7To1v////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/0dHR/9fX1//X19f/1paWv9ERET/Gxsb/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/7W1tf//////7fn1/z7ElP8ivIX/IryF/yK8hf8ivIX/IryF/yK8hf8ivIX/IryF/27Tr//+////////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+/v7/////////////////////////////c3Nz/e3t7/w0NDf8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8oKCj/+/v7///////o+PL/Wc2k/yK8hf8ivIX/IryF/yK8hf8ivIX/Jb2G/4Tau//7/v3//////////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/v7+////////////////////////////////////////l5eX/Ojo6/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/6mpqf/////////////////I7uH/htq8/2vSrf9v07D/l9/G/+L27/////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/7+/v/////////////////////////////////////////////X19f8zMzP/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP89PT3/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+/v7//////////////////////////////////////////////////2NjY/wUFBf8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/+Xl5f///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/v7+///////////////////////////////////////////////////////9iYmL/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+YmJj///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/7+/v///////////////////////////////////////////////////////xMTE/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/W1tb////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+/v7////////////////////////////////////////////////////////39/f8MDAz/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/ycnJ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/v7+/////////////////////////////////////////////////////////////Ojo6/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8DAwP//Pz8//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/7+/v////////////////////////////////////////////////////////////2ZmZv8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/+Li4v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+/v7////////////////////////////////////////////////////////////95eXn/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP/Nzc3//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/v7+/////////////////////////////////////////////////////////////h4eH/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/v7+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/7+/v////////////////////////////////////////////////////////////4+Pj/8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/729vf//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+/v7////////////////////////////////////////////////////////////+AgID/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+/v7///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/v7+/////////////////////////////////////////////////////////////cnJy/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/yMjI//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/7+/v////////////////////////////////////////////////////////////05OTv8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/9zc3P//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+/v7////////////////////////////////////////////////////////////8eHh7/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP/5+fn//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/v7+////////////////////////////////////////////////////////g4OD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8jIyP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/7+/v///////////////////////////////////////////////////////gICA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/WFhY////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+/v7//////////////////////////////////////////////////7Ozs/xEREf8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/5mZmf///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/v7+//////////////////////////////////////////////Pz8/0hISP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wEBAf/p6en///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/7+/v///////////////////////////////////////6urq/0tLS/8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP9NTU3/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+/v7////////////////////////v7+//Ly8v/d3d3/w8PD/8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/wcHB/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/IyMj/y8vL/8vLy//KCgo/xUVFf8BAQH/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/TU1N//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/EBAQ/97e3v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AQEB/7CwsP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/5aWlv////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/CQkJ/6ampv//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/MzMz/9HR0f///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8dHR3/mJiY//v7+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/CAgI/0xMTP+tra3/+fn5////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wkJCf8bGxv/Nzc3/1hYWP+Ghob/u7u7//f39///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////KAAAACAAAABAAAAAAQAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////z8/P/8/Pz//Pz8//z8/P/8/Pz//Pz8//1JSUv9nZ2f/n5+f/+Tk5P//////////////////////1fLo/0jImv8ivIX/Tsmd/9/17f//////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AwMD/1xcXP/q6ur///////7///9AxZb/IryF/yK8hf8ivIX/T8qe//////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/xwcHP/X19f/7Pn0/yK8hf8ivIX/IryF/yK8hf8ivIX//////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/u8PD/N8KQ/yK8hf8ivIX/IryF/0TGmP//////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/zs7O/+/v7//q6ur/2RkZP8DAwP/AAAA/wAAAP8AAAD/AAAA/3Z2dv/D7d7/MsGO/yK8hf83wpD/z/Hl//////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/T09P/////////////////6ysrP8AAAD/AAAA/wAAAP8AAAD/Dw8P//n5+f/5/fz/4/fw//v+/f///////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP9PT0///////////////////////0BAQP8AAAD/AAAA/wAAAP8AAAD/xcXF////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/09PT///////////////////////iYmJ/wAAAP8AAAD/AAAA/wAAAP+Pj4////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/T09P//////////////////////+tra3/AAAA/wAAAP8AAAD/AAAA/3l5ef///////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP9PT0///////////////////////6+vr/8AAAD/AAAA/wAAAP8AAAD/b29v////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/09PT///////////////////////pKSk/wAAAP8AAAD/AAAA/wAAAP95eXn///////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/T09P//////////////////////9ycnL/AAAA/wAAAP8AAAD/AAAA/5GRkf///////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP9PT0//////////////////8fHx/xYWFv8AAAD/AAAA/wAAAP8AAAD/y8vL////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/09PT////////////9HR0f88PDz/AAAA/wAAAP8AAAD/AAAA/x0dHf/8/Pz///////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/CQkJ/x8fH/8NDQ3/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/mpqa/////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/1lZWf/+/v7/////////////////////////////////////////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wMDA/93d3f//Pz8//////////////////////////////////////////////////////////////////////////////////////////////////////8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8BAQH/ExMT/z4+Pv99fX3/3d3d//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8oAAAAGAAAADAAAAABACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////Pz8//z8/P/8/Pz//Pz8//z8/P/8/Pz//S0tL/2FhYf+Xl5f/2tra///////////////////////Q8eX/RceY/yK8hf9MyZz/2fPq////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/0hISP/a2tr///////z+/v85w5H/IryF/yK8hf8ivIX/SMia////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8NDQ3/vb29/+z59P8ivIX/IryF/yK8hf8ivIX/IryF////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/Dg4O/97e3v9JyJv/IryF/yK8hf8ivIX/Wc2k////////////////////////////AAAA/wAAAP8AAAD/AAAA/09PT//+/v7/6Ojo/6SkpP8dHR3/AAAA/wAAAP8AAAD/AAAA/1RUVP/j9/D/adKs/0LGl/9x1LH/6/n0////////////////////////////AAAA/wAAAP8AAAD/AAAA/09PT//////////////////e3t7/CgoK/wAAAP8AAAD/AAAA/wICAv/t7e3/////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/09PT///////////////////////YmJi/wAAAP8AAAD/AAAA/wAAAP+tra3/////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/09PT///////////////////////nZ2d/wAAAP8AAAD/AAAA/wAAAP+EhIT/////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/09PT///////////////////////r6+v/wAAAP8AAAD/AAAA/wAAAP9xcXH/////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/09PT///////////////////////ra2t/wAAAP8AAAD/AAAA/wAAAP9ycnL/////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/09PT///////////////////////ioqK/wAAAP8AAAD/AAAA/wAAAP+FhYX/////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/09PT//////////////////+/v7/MzMz/wAAAP8AAAD/AAAA/wAAAP+3t7f/////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/09PT/////////////n5+f9xcXH/AAAA/wAAAP8AAAD/AAAA/wwMDP/19fX/////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/xgYGP9PT0//RUVF/xMTE/8AAAD/AAAA/wAAAP8AAAD/AAAA/3t7e///////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/Pz8///n5+f//////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wEBAf9kZGT/9fX1////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/xEREf85OTn/d3d3/9ra2v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////KAAAABAAAAAgAAAAAQAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8vLy//Ly8v/y8vL/8vLy//NDQ0/1RUVP+dnZ3/9vb2///////q+fT/TMmc/ye+iP+Z4Mf/////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yEhIf/U1NT/muHI/yK8hf8ivIX/J76I/////////////////wAAAP8AAAD/AAAA/yUlJf8VFRX/AAAA/wAAAP8AAAD/HBwc/7fe0P8ivIX/IryF/0/Knv////////////////8AAAD/AAAA/wAAAP/Pz8///////7Kysv8EBAT/AAAA/wAAAP+CgoL/zO/j/6fkz//x+/f/////////////////AAAA/wAAAP8AAAD/z8/P////////////YGBg/wAAAP8AAAD/NjY2/////////////////////////////////wAAAP8AAAD/AAAA/8/Pz////////////5eXl/8AAAD/AAAA/xEREf////////////////////////////////8AAAD/AAAA/wAAAP/Pz8////////////+ZmZn/AAAA/wAAAP8EBAT/////////////////////////////////AAAA/wAAAP8AAAD/z8/P////////////eXl5/wAAAP8AAAD/GBgY/////////////////////////////////wAAAP8AAAD/AAAA/8/Pz///////6urq/xwcHP8AAAD/AAAA/1FRUf////////////////////////////////8AAAD/AAAA/wAAAP9NTU3/WFhY/xMTE/8AAAD/AAAA/wAAAP/AwMD/////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+Dg4P//////////////////////////////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/GRkZ/1NTU//AwMD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" alt="" width="44" height="44" decoding="async"></span>Deloitte</span> • Hybrid • <span class="timeline-date">Jan 2026 - Current</span>
-                    </div>
-                    <ul class="timeline-description">
-                        <li>Facilitate client workshops and discovery to gather requirements across Certinia PSA, Services Estimator, Customer Success Cloud, Analytics, and the Salesforce platform</li>
-                        <li>Translate business needs into solution architectures that align Certinia products, Salesforce capabilities, and integrations with client processes</li>
-                        <li>Lead project teams and coordinate implementation planning, testing, and rollout with client stakeholders and delivery contributors</li>
-                        <li>Delegate configuration while staying hands-on with Salesforce and Certinia setup, integrations, and analytics to validate solution designs</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Solutions Consultant -->
-            <div class="timeline-item">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <h3 class="timeline-title">Solutions Consultant</h3>
-                    <div class="timeline-meta">
-                        <span class="timeline-company"><span class="employer-logo" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHcAAAB3CAYAAAA5Od+KAAAGq0lEQVR42u2dy5GkOBCGZQIObCwmlAmYgAlc9o4HKw9kAiZggkzABN3mKhNqsiJyWj10qSRKj0pBZsTfl45uBB/5UAqBOKvd//+3Bw07zahhp5tgo2UApUM4ErSANMiC7gnSoBUk8X93gq0azAlBGtC9kgxowWP3gi1reJ1BG+hORBtIMug0D9VEYIZAzxy+47xUubyZLL3TitI75TrewsXZc6jL2/nQFUBjysV9/O23Am1NyOsaNIgr25tQbbXixqWIEY9pGHLcBVMHgSoKFwq9Wx0EvVyi+EIviM1xK2gURA1D+HLgBp3FGQ1DsI65CK3d6XhuMvKm3U5VdEV6qwXJlqcUj7HHQm7ei/Fkl6vlJAc5XHA1eTNjqNouFaLeS0WmqWuAFaW9ZHHxXlqyoElQt8cgQ956phB8MFSvzebhCLBKXNweAEP1h6BmAbCW8ny1rrm01QTgB9jTFAxolcL0RhpwAOzWZKmPVisPkwTMYPNYoBcgRT1zeYPB1gFcb5rkJueWwVYFfKtWCDDY6oAtqPvUwQ2DLe48umgbzXdX8XQnO2DjK7Cq5lluUFRvdNxyH0yXain+898vDbp/QBq1giRoApGJQC+mmlvhcOwO0jDcEPj507BfNDlkrvhvPXm2PzHc7zIgBUo434zX36lP/efy1fLUReDuPXoQYasROXViEeUPxxeFG4BcPTwPuee0A8P90gLqPtgV1Dm9dhFgDPcvWdBYAbAMOFuy1/YM1yv1oeaGTvRaV34z3GAu7goCnpK898U+no7hRmkrCdjjvWvsH1tfrmW4CYDLP2TXv+v2PcM9rK1yY0MGe8i+hE0QrgXpN2QqAl4qLr2adwqpkShcnXjcDjSAZtAKsoUATxUfcxqOxHIrwM4I1zOWsUCasCX60p5FfXUkJC9XgvttTINvXFTG6nFG8zRJ+0LyFeF+G9ucMVwPBVqS4cX8B0RfSL4yXBzfLRNgUyk0y5jGxcJwv8bYgwy14srTb9Yxd8DEcH96MKXcC4wGx8spJt/2DPdpNX1PVNbr6su7jr4n3zLcp+NVlFaPPLOcORi3Ga63+WGpFFaeekm5Vpav4mK4vjHLRO+9FV4G1M6tffNbhuv13kS4c+GiyrolPl+PkuG+GveSAHctXVT5f4HGcF9XzoTyrv3BEH50DPczobl0xeyL15tAY7jBsW9EiqpouO6iMdySeXfICHdhuLSmRFNGuJLhFlgSTIArGS5tuAPDZbgMl+EyXEpwJ4Z7XriSCFyeCp14nqufwe25/ZjWoSILlxcOPrrs15VcOHC/8D2Dw3BLFVO29JIfL9anjXtNgKsL7xuy/JhN2nPMdyKV8vjqMRvp3anNcL1TICpbSzz8llfP4BgBxnC9XmsJ5dunj7byQ+lv5lpKG7KD+3QfnsrbSQpXyE5j6U3YP9pXvBEsbq8QpZ1+sRvBJt7CGQeWSpUcs4UzlHdvV4ebEazN2ZUKMwvfBerKcL8/RkPQa0PRNvyOhSvCRW/9GldDu+oXflXRC6j7ZbzG3ocxHr0b1jPDxUdlFMi08jZXz7ZNe6bXAxqQfEMrHtO0+g5Iz0qeevu9ggThUlfCy8VyOmC4oWH5lbyHwd4qvpJX88u02wc7JRe9jyLK570MtzLYsNeatK34TorherW5HFv1JdpTzu/39Qz3hxSo+8CXwUzuibJmuF8yiQ2K1O9OjCU+hjxdHK4FySRvTU+Rmj/U2CjUiA8l30omcn0huBto8kKtH45VjY8jzyeGu4LmYAVc/+ubBtTV+qz50Dhcg2NQCDPhfKp81nyoMc9Kz79umW2oKUqfL/fk2c0fjut/x3UDdYKt6DX+ZPWmBVvyJupAdPxoPlgEWzrY9GZF+uoEA84ONjwjYcDt2ONakbyOgYFpLrIaBbsfIFfRhwvTlTTYSMAWRHZeWdVcQbo1AXYPmFRhQMywpWibAhssspzWK4ZpDMMKdG8S7A6wDYTpUVzEcD3WnCaqYV4xEV7ci5MaeusCup/uRseT0xEnJ88WqnGRxQbOfWv+5sYTvV8BMqYkE3G+SpzF/pT/Z4T8GOsBqAY0iDMagrORkBfK82N8gEG58wlKtXTTJlwU152JvNtnCvkJxz67KBQlTfkmLTZF8BRcoSJEYWirOU65B3rpEFwUspNG2BNoyDSWCaQSxmRAk2DbXVg3L0yVRq0g6dEK0iib45iX99TIvCb/VJ/EZUCq+flqdXNTKEUMtAUtTXaWqBqCnjGc2spANUheruqtbw72rvgxWbzSFWlzyzB/Ayjm5gNvJ9dBAAAAAElFTkSuQmCC" alt="" width="44" height="44" decoding="async"></span>Diabsolut</span> • Remote • <span class="timeline-date">Feb 2023 - Jul 2025</span>
-                    </div>
-                    <ul class="timeline-description">
-                        <li>Led discovery calls, product demonstrations, and scoping sessions for client opportunities, translating complex business requirements into actionable solutions</li>
-                        <li>Configured comprehensive proof-of-concept demonstrations on Salesforce & Certinia applications, showcasing tangible value to partners and prospective clients</li>
-                        <li>Collaborated with solution architects and development teams to validate technical feasibility and ensure business requirements aligned with scalable designs</li>
-                        <li>Designed and built internal KPI dashboards and business intelligence reports, enabling executive stakeholders to make data-driven strategic decisions</li>
-                        <li>Created implementation service estimates and delivered proposal walkthroughs, supporting sales cycles and handoff to service delivery teams</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Associate Solutions Consultant -->
-            <div class="timeline-item">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <h3 class="timeline-title">Associate Solutions Consultant</h3>
-                    <div class="timeline-meta">
-                        <span class="timeline-company"><span class="employer-logo" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHcAAAB3CAYAAAA5Od+KAAAGq0lEQVR42u2dy5GkOBCGZQIObCwmlAmYgAlc9o4HKw9kAiZggkzABN3mKhNqsiJyWj10qSRKj0pBZsTfl45uBB/5UAqBOKvd//+3Bw07zahhp5tgo2UApUM4ErSANMiC7gnSoBUk8X93gq0azAlBGtC9kgxowWP3gi1reJ1BG+hORBtIMug0D9VEYIZAzxy+47xUubyZLL3TitI75TrewsXZc6jL2/nQFUBjysV9/O23Am1NyOsaNIgr25tQbbXixqWIEY9pGHLcBVMHgSoKFwq9Wx0EvVyi+EIviM1xK2gURA1D+HLgBp3FGQ1DsI65CK3d6XhuMvKm3U5VdEV6qwXJlqcUj7HHQm7ei/Fkl6vlJAc5XHA1eTNjqNouFaLeS0WmqWuAFaW9ZHHxXlqyoElQt8cgQ956phB8MFSvzebhCLBKXNweAEP1h6BmAbCW8ny1rrm01QTgB9jTFAxolcL0RhpwAOzWZKmPVisPkwTMYPNYoBcgRT1zeYPB1gFcb5rkJueWwVYFfKtWCDDY6oAtqPvUwQ2DLe48umgbzXdX8XQnO2DjK7Cq5lluUFRvdNxyH0yXain+898vDbp/QBq1giRoApGJQC+mmlvhcOwO0jDcEPj507BfNDlkrvhvPXm2PzHc7zIgBUo434zX36lP/efy1fLUReDuPXoQYasROXViEeUPxxeFG4BcPTwPuee0A8P90gLqPtgV1Dm9dhFgDPcvWdBYAbAMOFuy1/YM1yv1oeaGTvRaV34z3GAu7goCnpK898U+no7hRmkrCdjjvWvsH1tfrmW4CYDLP2TXv+v2PcM9rK1yY0MGe8i+hE0QrgXpN2QqAl4qLr2adwqpkShcnXjcDjSAZtAKsoUATxUfcxqOxHIrwM4I1zOWsUCasCX60p5FfXUkJC9XgvttTINvXFTG6nFG8zRJ+0LyFeF+G9ucMVwPBVqS4cX8B0RfSL4yXBzfLRNgUyk0y5jGxcJwv8bYgwy14srTb9Yxd8DEcH96MKXcC4wGx8spJt/2DPdpNX1PVNbr6su7jr4n3zLcp+NVlFaPPLOcORi3Ga63+WGpFFaeekm5Vpav4mK4vjHLRO+9FV4G1M6tffNbhuv13kS4c+GiyrolPl+PkuG+GveSAHctXVT5f4HGcF9XzoTyrv3BEH50DPczobl0xeyL15tAY7jBsW9EiqpouO6iMdySeXfICHdhuLSmRFNGuJLhFlgSTIArGS5tuAPDZbgMl+EyXEpwJ4Z7XriSCFyeCp14nqufwe25/ZjWoSILlxcOPrrs15VcOHC/8D2Dw3BLFVO29JIfL9anjXtNgKsL7xuy/JhN2nPMdyKV8vjqMRvp3anNcL1TICpbSzz8llfP4BgBxnC9XmsJ5dunj7byQ+lv5lpKG7KD+3QfnsrbSQpXyE5j6U3YP9pXvBEsbq8QpZ1+sRvBJt7CGQeWSpUcs4UzlHdvV4ebEazN2ZUKMwvfBerKcL8/RkPQa0PRNvyOhSvCRW/9GldDu+oXflXRC6j7ZbzG3ocxHr0b1jPDxUdlFMi08jZXz7ZNe6bXAxqQfEMrHtO0+g5Iz0qeevu9ggThUlfCy8VyOmC4oWH5lbyHwd4qvpJX88u02wc7JRe9jyLK570MtzLYsNeatK34TorherW5HFv1JdpTzu/39Qz3hxSo+8CXwUzuibJmuF8yiQ2K1O9OjCU+hjxdHK4FySRvTU+Rmj/U2CjUiA8l30omcn0huBto8kKtH45VjY8jzyeGu4LmYAVc/+ubBtTV+qz50Dhcg2NQCDPhfKp81nyoMc9Kz79umW2oKUqfL/fk2c0fjut/x3UDdYKt6DX+ZPWmBVvyJupAdPxoPlgEWzrY9GZF+uoEA84ONjwjYcDt2ONakbyOgYFpLrIaBbsfIFfRhwvTlTTYSMAWRHZeWdVcQbo1AXYPmFRhQMywpWibAhssspzWK4ZpDMMKdG8S7A6wDYTpUVzEcD3WnCaqYV4xEV7ci5MaeusCup/uRseT0xEnJ88WqnGRxQbOfWv+5sYTvV8BMqYkE3G+SpzF/pT/Z4T8GOsBqAY0iDMagrORkBfK82N8gEG58wlKtXTTJlwU152JvNtnCvkJxz67KBQlTfkmLTZF8BRcoSJEYWirOU65B3rpEFwUspNG2BNoyDSWCaQSxmRAk2DbXVg3L0yVRq0g6dEK0iib45iX99TIvCb/VJ/EZUCq+flqdXNTKEUMtAUtTXaWqBqCnjGc2spANUheruqtbw72rvgxWbzSFWlzyzB/Ayjm5gNvJ9dBAAAAAElFTkSuQmCC" alt="" width="44" height="44" decoding="async"></span>Diabsolut</span> • Remote • <span class="timeline-date">Jul 2022 - Feb 2023</span>
-                    </div>
-                    <ul class="timeline-description">
-                        <li>Consulted with clients during pre-sales cycles to determine optimal tooling and implementation strategies tailored to their unique needs</li>
-                        <li>Supported process improvement initiatives by documenting detailed business requirements, creating process flow diagrams, and identifying automation opportunities</li>
-                        <li>Facilitated cross-departmental collaboration to gather requirements and translate business objectives into technical specifications</li>
-                        <li>Delivered customized product demonstrations and training sessions to external clients, partners, and internal teams, accelerating adoption and and understanding</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- IT Knowledge Intern -->
-            <div class="timeline-item">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <h3 class="timeline-title">IT Knowledge Intern</h3>
-                    <div class="timeline-meta">
-                        <span class="timeline-company"><span class="employer-logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NiIgaGVpZ2h0PSI2Ni42NDQiPjxwYXRoIGQ9Ik04LjMzMyA1NS4wNjJDMy42IDUxLjE4NyAxLjEgNDUuNjA5IDEuMSAzOC45NDdWNy4yNzljNy40NzQtMy45NjIgMTYuNTI0LTUuOTcgMjYuOS01Ljk3czE5LjQyNyAyLjAwOCAyNi45IDUuOTd2MzEuNjY4YzAgNi42NjItMi41IDEyLjIzNi03LjIzMyAxNi4xMTUtNC4zMyAzLjU0OS0xOC4wODggOS41ODYtMTkuNjY4IDEwLjI3My0xLjU3OC0uNjg3LTE1LjMzNi02LjcyMy0xOS42NjYtMTAuMjczeiIgZmlsbD0iIzMwMCIvPjxwYXRoIGQ9Ik01My40MjcgNi45MDdjLTMuNDU4LS4zMjEtNy4wNS0uNTMzLTEwLjcwOS0uNTMzLTEzLjU3IDAtMjguMTE4IDIuOTE3LTQwLjE0NSAxMy45NDh2MTguODU1YzAgNi4xNDEgMi4yNzEgMTEuMjY5IDYuNTg2IDE0Ljc4NiAzLjgxIDMuMSAxNS41MzUgOC40MSAxOC44NDEgOS44NjkgMy4yNjQtMS40MzcgMTQuOTU5LTYuNjc3IDE4LjgzNi05Ljg2OSA0LjM0Mi0zLjU3OCA2LjU5MS04LjU4NyA2LjU5MS0xNC43ODZWNi45MDdNNS4wNTkgMzcuMjE1VjIxLjkwMmg0Ljg2OXYxNS41MjljMCAxLjM4Mi4zMzQgMy40MjggMi41NjcgMy40MjhhNC4wOCA0LjA4IDAgMDAyLjMtLjZWMjEuOTAyaDQuODYzdjIxLjEzNGExMi45NTUgMTIuOTU1IDAgMDEtNy4zNCAxLjk1NmMtNC44MiAwLTcuMjY0LTIuNjE2LTcuMjY0LTcuNzc3TTI3LjAzNiA1NC44OWgtNC44NzJWMjMuMTQyYTExLjc2NiAxMS43NjYgMCAwMTYuNTY2LTEuNzMzYzUuODE1IDAgOS4wMSA0LjQxMiA5LjAxIDExLjUxM3MtMy4xIDExLjk4Ni04LjUxIDExLjk4NmE3LjcyMSA3LjcyMSAwIDAxLTIuMTkzLS4yNzd6bTAtMTQuMjRhNC42MyA0LjYzIDAgMDAxLjU4MS4yOTRjMi44IDAgNC4xNDItMi41NzMgNC4xNDItNy45IDAtNS40NTctMS4xNzEtNy43MTQtNC03LjcxNGE0LjI0NyA0LjI0NyAwIDAwLTEuNzI2LjM1MXptMTEuODA4LTEyLjg5MmE2LjQ2NSA2LjQ2NSAwIDAxNi41MzYtNi4zNDkgOC4zNDMgOC4zNDMgMCAwMTUuMzQ2IDEuNTgydjQuMjM3YTYuNTIyIDYuNTIyIDAgMDAtNC4zNjMtMmMtMS4zODEtLjAxMi0yLjgxOC41OTUtMi44NjUgMi4zMjctLjA0NyAxLjc3MyAxLjM4NyAyLjQ3MyAzLjIgMy41MzkgNC4wNjkgMi4zOTIgNC44NTYgNC41NDIgNC43NjIgNy4zODMtLjA5MyAzLjExNS0yLjI0IDYuNTE3LTcuMDUzIDYuNTE3YTEwLjY2MyAxMC42NjMgMCAwMS01LjM1NS0xLjUxMnYtNC40ODdhNy43NTUgNy43NTUgMCAwMDQuNjU2IDEuOTgyYzEuNzg3LjAwOSAyLjk2My0xLjAxNSAyLjkyMS0yLjcxNC0uMDM3LTEuNTI5LS45LTIuMzYtMy4wNDMtMy42MTktNC4wMTctMi4zNTYtNC43MzktNC4yOTUtNC43NDYtNi44ODZNNy41MjkgNTUuOTQ5QzIuNiA1MS45MTIgMCA0Ni4xMTEgMCAzOS4xNzdWNi4yMTRDNy43NzkgMi4wOSAxNy4yIDAgMjggMHMyMC4yMjEgMi4wOSAyOCA2LjIxNHYzMi45NjNjMCA2LjkzNC0yLjYgMTIuNzM1LTcuNTI5IDE2Ljc3M0M0My45NjUgNTkuNjQ0IDI5LjY0NCA2NS45MjcgMjggNjYuNjQyYy0xLjY0NC0uNzE1LTE1Ljk2NS02Ljk5OC0yMC40NzEtMTAuNjkzem0zOC4zNDQgNi45MDl2Mi44NjFoLjUxNnYtMS4xOTRoLjA3M2MuMDM5LjA1OC43NzcgMS4xOTQuNzc3IDEuMTk0aC42MjVzLS43ODQtMS4xNDctLjg2NC0xLjI1NWEuNzYxLjc2MSAwIDAwLjYzMy0uNzYuODMzLjgzMyAwIDAwLS45NTItLjg0MXptLjc1Mi40MThjLjQzOSAwIC41LjIxNS41LjQgMCAuMjY4LS4xMTUuNDQ5LS42NjguNDQ5aC0uMDY3di0uODUxem0yLjAyIDEuMDJhMS45MzcgMS45MzcgMCAxMS0xLjkzOS0xLjk0MSAxLjkzNyAxLjkzNyAwIDAxMS45MzkgMS45NDFNNDYuNyA2MS45NDFhMi4zNTEgMi4zNTEgMCAxMDIuMzU0IDIuMzU1IDIuMzU4IDIuMzU4IDAgMDAtMi4zNTQtMi4zNTUiIGZpbGw9IiNmZmJlMDAiLz48L3N2Zz4=" alt="" width="44" height="44" decoding="async"></span>UPS</span> • Moncton, NB • <span class="timeline-date">Aug 2021 - Dec 2021</span>
-                    </div>
-                    <ul class="timeline-description">
-                        <li>Supported enterprise-wide system migration from legacy Document Management System to modern Salesforce Knowledge platform</li>
-                        <li>Conducted data validation activities to ensure accuracy, completeness, and business continuity during technology transitions</li>
-                    </ul>
-                </div>
-            </div>
+      </details>
+      <details class="folder" id="expertise">
+        <summary>
+          <span>Credentials</span>
+          <h2>Certifications</h2>
+        </summary>
+        <div class="contents">
+          <article>
+            <h3>Claude Certified Associate – Foundations</h3>
+            Anthropic · Issued Dec 2026
+          </article>
+          <article>
+            <h3>Salesforce Certified Agentforce Specialist</h3>
+            Salesforce · Issued Aug 2025
+          </article>
+          <article>
+            <h3>PSA Sysadmin Certification</h3>
+            Certinia · Issued Nov 2023
+          </article>
+          <article>
+            <h3>Salesforce Certified Administrator (SCA)</h3>
+            Salesforce · Issued Sep 2022
+          </article>
+          <article>
+            <h3>Salesforce AI Associate</h3>
+            Salesforce · Issued Oct 2023
+          </article>
         </div>
-    </section>
-
-    <!-- ========== CERTIFICATIONS ========== -->
-    <section class="section" id="expertise">
-        <h2 class="section-title">My Expertise</h2>
-        <div class="expertise-container">
-            <div class="expertise-cards-container">
-                <!-- Certifications Card -->
-                <div class="expertise-card">
-                    <h3 class="category-title">Certifications</h3>
-                    <div class="certifications-grid">
-                        <div class="cert-card">
-                            <span class="issuer-logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQ4IiBoZWlnaHQ9IjI0OCIgdmlld0JveD0iMCAwIDI0OCAyNDgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik01Mi40Mjg1IDE2Mi44NzNMOTguNzg0NCAxMzYuODc5TDk5LjU0ODUgMTM0LjYwMkw5OC43ODQ0IDEzMy4zMzRIOTYuNDkyMUw4OC43MjM3IDEzMi44NjJMNjIuMjM0NiAxMzIuMTUzTDM5LjMxMTMgMTMxLjIwN0wxNy4wMjQ5IDEzMC4wMjZMMTEuNDIxNCAxMjguODQ0TDYuMiAxMjEuODczTDYuNzA5NCAxMTguNDQ3TDExLjQyMTQgMTE1LjI1N0wxOC4xNzEgMTE1Ljg0N0wzMy4wNzExIDExNi45MTFMNTUuNDg1IDExOC40NDdMNzEuNjU4NiAxMTkuMzkyTDk1LjcyOCAxMjEuODczSDk5LjU0ODVMMTAwLjA1OCAxMjAuMzM3TDk4Ljc4NDQgMTE5LjM5Mkw5Ny43NjU2IDExOC40NDdMNzQuNTg3NyAxMDIuNzMyTDQ5LjQ5OTUgODYuMTkwNUwzNi4zODIzIDc2LjYyTDI5LjM3NzkgNzEuNzc1N0wyNS44MTIxIDY3LjI4NThMMjQuMjgzOSA1Ny4zNjA4TDMwLjY1MTUgNTAuMjcxNkwzOS4zMTEzIDUwLjg2MjNMNDEuNDc2MyA1MS40NTMxTDUwLjI2MzYgNTguMTg3OUw2OC45ODQyIDcyLjcyMDlMOTMuNDM1NyA5MC42ODA0TDk3LjAwMTUgOTMuNjM0M0w5OC40Mzc0IDkyLjY2NTJMOTguNjU3MSA5MS45ODAxTDk3LjAwMTUgODkuMjYyNUw4My43NTcgNjUuMjc3Mkw2OS42MjEgNDAuODE5Mkw2My4yNTM0IDMwLjY1NzlMNjEuNTk3OCAyNC42MzJDNjAuOTU2NSAyMi4xMDMyIDYwLjU3OSAyMC4wMTExIDYwLjU3OSAxNy40MjQ2TDY3LjgzODEgNy40OTk2NUw3MS45MTMzIDYuMTk5OTVMODEuNzE5MyA3LjQ5OTY1TDg1Ljc5NDYgMTEuMDQ0M0w5MS45MDc0IDI0Ljk4NjVMMTAxLjcxNCA0Ni44NDUxTDExNi45OTYgNzYuNjJMMTIxLjQ1MyA4NS40ODE2TDEyMy44NzMgOTMuNjM0M0wxMjQuNzY0IDk2LjExNTVIMTI2LjI5MlY5NC42OTc2TDEyNy41NjYgNzcuOTE5N0wxMjkuODU4IDU3LjM2MDhMMTMyLjE1IDMwLjg5NDJMMTMyLjkxNSAyMy40NTA1TDEzNi42MDggMTQuNDcwOEwxNDMuOTk0IDkuNjI2NDNMMTQ5LjcyNSAxMi4zNDRMMTU0LjQzNyAxOS4wNzg4TDE1My44IDIzLjQ1MDVMMTUwLjk5OCA0MS42NDYzTDE0NS41MjIgNzAuMTIxNUwxNDEuOTU3IDg5LjI2MjVIMTQzLjk5NEwxNDYuNDE0IDg2Ljc4MTNMMTU2LjA5MyA3NC4wMjA2TDE3Mi4yNjYgNTMuNjk4TDE3OS4zOTggNDUuNjYzNUwxODcuODAzIDM2LjgwMkwxOTMuMTUyIDMyLjU0ODRIMjAzLjM0TDIxMC43MjYgNDMuNjU0OUwyMDcuNDE1IDU1LjExNTlMMTk2Ljk3MiA2OC4zNDkyTDE4OC4zMTIgNzkuNTczOUwxNzUuODk2IDk2LjIwOTVMMTY4LjE5MSAxMDkuNTg1TDE2OC44ODIgMTEwLjY4OUwxNzAuNzM4IDExMC41M0wxOTguNzU1IDEwNC41MDRMMjEzLjkxIDEwMS43ODdMMjMxLjk5NCA5OC43MTQ5TDI0MC4xNDQgMTAyLjQ5NkwyNDEuMDM2IDEwNi4zOTVMMjM3Ljg1MiAxMTQuMzExTDIxOC40OTUgMTE5LjAzN0wxOTUuODI2IDEyMy42NDVMMTYyLjA3IDEzMS41OTJMMTYxLjY5NiAxMzEuODkzTDE2Mi4xMzcgMTMyLjU0N0wxNzcuMzYgMTMzLjkyNUwxODMuODU1IDEzNC4yNzlIMTk5Ljc3NEwyMjkuNDQ3IDEzNi41MjRMMjM3LjIxNSAxNDEuNjA1TDI0MS44IDE0Ny44NjdMMjQxLjAzNiAxNTIuNzExTDIyOS4wNjUgMTU4LjczN0wyMTMuMDE5IDE1NC45NTZMMTc1LjQ1IDE0NS45NzdMMTYyLjU4NyAxNDIuNzg3SDE2MC44MDVWMTQzLjg1TDE3MS41MDIgMTU0LjM2NkwxOTEuMjQyIDE3Mi4wODlMMjE1LjgyIDE5NS4wMTFMMjE3LjA5NCAyMDAuNjgyTDIxMy45MSAyMDUuMTcyTDIxMC41OTkgMjA0LjY5OUwxODguOTQ5IDE4OC4zOTRMMTgwLjU0NCAxODEuMDY5TDE2MS42OTYgMTY1LjExOEgxNjAuNDIyVjE2Ni43NzJMMTY0Ljc1MiAxNzMuMTUyTDE4Ny44MDMgMjA3Ljc3MUwxODguOTQ5IDIxOC40MDVMMTg3LjI5NCAyMjEuODMyTDE4MS4zMDggMjIzLjk1OUwxNzQuODEzIDIyMi43NzdMMTYxLjE4NyAyMDMuNzU0TDE0Ny4zMDUgMTgyLjQ4NkwxMzYuMDk4IDE2My4zNDVMMTM0Ljc0NSAxNjQuMkwxMjguMDc1IDIzNS40MkwxMjUuMDE5IDIzOS4wODJMMTE3Ljg4NyAyNDEuOEwxMTEuOTAyIDIzNy4zMUwxMDguNzE4IDIyOS45ODRMMTExLjkwMiAyMTUuNDUyTDExNS43MjIgMTk2LjU0N0wxMTguNzc5IDE4MS41NDFMMTIxLjU4IDE2Mi44NzNMMTIzLjI5MSAxNTYuNjM2TDEyMy4xNCAxNTYuMjE5TDEyMS43NzMgMTU2LjQ0OUwxMDcuNjk5IDE3NS43NTJMODYuMzA0IDIwNC42OTlMNjkuMzY2MyAyMjIuNzc3TDY1LjI5MSAyMjQuNDMxTDU4LjI4NjcgMjIwLjc2OEw1OC45MjM1IDIxNC4yN0w2Mi44NzEzIDIwOC40OEw4Ni4zMDQgMTc4LjcwNUwxMDAuNDQgMTYwLjE1NUwxMDkuNTUxIDE0OS41MDdMMTA5LjQ2MiAxNDcuOTY3TDEwOC45NTkgMTQ3LjkyNEw0Ni42OTc3IDE4OC41MTJMMzUuNjE4MiAxODkuOTNMMzAuNzc4OCAxODUuNDRMMzEuNDE1NiAxNzguMTE1TDMzLjcwNzkgMTc1Ljc1Mkw1Mi40Mjg1IDE2Mi44NzNaIiBmaWxsPSIjRDk3NzU3Ii8+Cjwvc3ZnPgo=" alt="" width="44" height="44" decoding="async"></span>
-                            <h4 class="cert-title">Claude Certified Associate – Foundations</h4>
-                            <p class="cert-issuer">Anthropic</p>
-                            <p class="cert-date">Issued Dec 2026</p>
-                        </div>
-                        <div class="cert-card">
-                            <span class="issuer-logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iUHJpbWFyeSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMjA1LjczIDE0NCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbC1ydWxlOiBldmVub2RkOwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2ZmZjsKICAgICAgfQoKICAgICAgLmNscy0zIHsKICAgICAgICBmaWxsOiAjMDBiM2ZmOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iX0dyb3VwXyIgZGF0YS1uYW1lPSImYW1wO2x0O0dyb3VwJmFtcDtndDsiPgogICAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJNODUuNjIsMTUuNzFjNi42NC02LjkxLDE1Ljg3LTExLjIsMjYuMDktMTEuMiwxMy41OCwwLDI1LjQzLDcuNTcsMzEuNzQsMTguODEsNS40OS0yLjQ1LDExLjU2LTMuODIsMTcuOTQtMy44MiwyNC40OSwwLDQ0LjM1LDIwLjAzLDQ0LjM1LDQ0Ljc0cy0xOS44Niw0NC43NC00NC4zNSw0NC43NGMtMi45OSwwLTUuOTEtLjMtOC43NC0uODctNS41Niw5LjkxLTE2LjE1LDE2LjYxLTI4LjMsMTYuNjEtNS4wOSwwLTkuOS0xLjE3LTE0LjE4LTMuMjctNS42MywxMy4yNS0xOC43NSwyMi41NC0zNC4wNSwyMi41NHMtMjkuNS0xMC4wOC0zNC43MS0yNC4yMWMtMi4yOC40OC00LjY0LjczLTcuMDYuNzNDMTUuMzgsMTIwLjUyLDAsMTA0Ljk5LDAsODUuODNjMC0xMi44NCw2LjkxLTI0LjA1LDE3LjE3LTMwLjA1LTIuMTItNC44Ny0zLjI5LTEwLjIzLTMuMjktMTUuODdDMTMuODksMTcuODcsMzEuNzgsMCw1My44NSwwYzEyLjk2LDAsMjQuNDcsNi4xNiwzMS43NywxNS43MVoiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTI5LjgxLDc0LjY4Yy0uMTMuMzQuMDUuNDEuMDkuNDcuMzkuMjguNzguNDgsMS4xNy43MSwyLjA5LDEuMTEsNC4wOCwxLjQ0LDYuMTUsMS40NCw0LjIyLDAsNi44NC0yLjI1LDYuODQtNS44NnYtLjA3YzAtMy4zNC0yLjk2LTQuNTYtNS43My01LjQ0bC0uMzYtLjExYy0yLjA5LS42OC0zLjktMS4yNy0zLjktMi42NXYtLjA3YzAtMS4xOCwxLjA2LTIuMDUsMi42OS0yLjA1LDEuODIsMCwzLjk3LjYsNS4zNiwxLjM3LDAsMCwuNDEuMjYuNTYtLjEzLjA4LS4yMS43OS0yLjExLjg1LTIuMzEuMDgtLjIyLS4wNi0uMzktLjItLjQ4LTEuNTktLjk3LTMuNzgtMS42My02LjA1LTEuNjNoLS40MmMtMy44NiwwLTYuNTYsMi4zNC02LjU2LDUuNjh2LjA3YzAsMy41MiwyLjk4LDQuNjcsNS43Niw1LjQ3bC40NS4xNGMyLjAzLjYyLDMuNzgsMS4xNiwzLjc4LDIuNTl2LjA3YzAsMS4zMS0xLjE0LDIuMjgtMi45NywyLjI4LS43MSwwLTIuOTktLjAyLTUuNDMtMS41Ni0uMjktLjE3LS40Ny0uMjktLjctLjQ0LS4xMi0uMDgtLjQyLS4yLS41NS4xOWwtLjgzLDIuMzF2LjAyWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNOTEuNTksNzQuNjhjLS4xMy4zNC4wNS40MS4wOS40Ny4zOS4yOC43OC40OCwxLjE3LjcxLDIuMSwxLjExLDQuMDgsMS40NCw2LjE1LDEuNDQsNC4yMiwwLDYuODQtMi4yNSw2Ljg0LTUuODZ2LS4wN2MwLTMuMzQtMi45Ni00LjU2LTUuNzMtNS40NGwtLjM2LS4xMWMtMi4wOS0uNjgtMy45LTEuMjctMy45LTIuNjV2LS4wN2MwLTEuMTgsMS4wNi0yLjA1LDIuNjktMi4wNSwxLjgxLDAsMy45Ny42LDUuMzYsMS4zNywwLDAsLjQxLjI2LjU2LS4xMy4wOC0uMjEuNzktMi4xMS44NS0yLjMxLjA4LS4yMi0uMDYtLjM5LS4yLS40OC0xLjU5LS45Ny0zLjc4LTEuNjMtNi4wNS0xLjYzaC0uNDJjLTMuODYsMC02LjU2LDIuMzQtNi41Niw1LjY4di4wN2MwLDMuNTIsMi45OCw0LjY3LDUuNzYsNS40N2wuNDUuMTRjMi4wMy42MiwzLjc4LDEuMTYsMy43OCwyLjU5di4wN2MwLDEuMzEtMS4xNCwyLjI4LTIuOTcsMi4yOC0uNzEsMC0yLjk5LS4wMi01LjQ0LTEuNTYtLjI5LS4xNy0uNDctLjI5LS43LS40NC0uMDgtLjA1LS40My0uMTktLjU1LjE5bC0uODMsMi4zMXYuMDJaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xMzcuMjksNjMuODFjLS4zNS0xLjE3LS44OC0yLjItMS42LTMuMDYtLjcyLS44Ni0xLjYzLTEuNTYtMi43MS0yLjA2LTEuMDctLjUxLTIuMzQtLjc2LTMuNzctLjc2cy0yLjcuMjYtMy43OC43NmMtMS4wNy41LTEuOTksMS4xOS0yLjcxLDIuMDYtLjcyLjg2LTEuMjUsMS44OS0xLjYsMy4wNi0uMzUsMS4xNi0uNTIsMi40My0uNTIsMy43OXMuMTcsMi42Mi41MiwzLjc5Yy4zNSwxLjE3Ljg4LDIuMiwxLjYsMy4wNi43Mi44NiwxLjYzLDEuNTUsMi43MSwyLjA0LDEuMDguNDksMi4zNS43NCwzLjc4Ljc0czIuNy0uMjUsMy43Ny0uNzRjMS4wNy0uNDksMS45OS0xLjE4LDIuNzEtMi4wNHMxLjI1LTEuODksMS42LTMuMDZjLjM1LTEuMTYuNTItMi40My41Mi0zLjc5cy0uMTctMi42Mi0uNTItMy43OVpNMTMzLjc2LDY3LjU5YzAsMi4wNC0uMzgsMy42NS0xLjEzLDQuNzktLjc0LDEuMTMtMS44NywxLjY3LTMuNDMsMS42N3MtMi42OC0uNTQtMy40Mi0xLjY3Yy0uNzQtMS4xMy0xLjExLTIuNzUtMS4xMS00Ljc5cy4zOC0zLjY0LDEuMTEtNC43N2MuNzMtMS4xMiwxLjg1LTEuNjYsMy40Mi0xLjY2czIuNjguNTQsMy40MywxLjY2Yy43NSwxLjEzLDEuMTMsMi43MywxLjEzLDQuNzdaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNjYuMjEsNzMuNTFjLS4xMS0uMzQtLjQ1LS4yMS0uNDUtLjIxLS41MS4yLTEuMDYuMzgtMS42NC40Ny0uNTkuMDktMS4yNC4xNC0xLjkzLjE0LTEuNywwLTMuMDYtLjUxLTQuMDMtMS41MS0uOTgtMS4wMS0xLjUyLTIuNjItMS41MS00LjgyLDAtMiwuNDktMy40OSwxLjM1LTQuNjQuODUtMS4xMywyLjE3LTEuNzIsMy45MS0xLjcyLDEuNDUsMCwyLjU2LjE3LDMuNzMuNTQsMCwwLC4yNy4xMi40MS0uMjQuMzEtLjg1LjU0LTEuNDcuODctMi40LjA5LS4yNy0uMTQtLjM5LS4yMi0uNDItLjQ1LS4xOC0xLjUzLS40Ny0yLjM1LS42LS43Ni0uMTEtMS42NS0uMTctMi42NS0uMTctMS40OCwwLTIuOC4yNS0zLjkzLjc2LTEuMTMuNS0yLjA4LDEuMTktMi44MywyLjA2LS43Ni44Ni0xLjMzLDEuODktMS43MiwzLjA2LS4zOSwxLjE2LS41NywyLjQ0LS41NywzLjc5LDAsMi45My43OSw1LjI4LDIuMzQsNy4wMSwxLjU2LDEuNzQsMy45LDIuNjIsNi45NSwyLjYyLDEuODEsMCwzLjY2LS4zNiw0Ljk5LS44OSwwLDAsLjI2LS4xMi4xNC0uNDJsLS44Ni0yLjM5aDBaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xODQuMjQsNjMuMTVjLS4zLTEuMTMtMS4wNC0yLjI3LTEuNTMtMi43OS0uNzctLjgyLTEuNTItMS40MS0yLjI3LTEuNzItLjk4LS40Mi0yLjE0LS43LTMuNDItLjctMS40OSwwLTIuODQuMjUtMy45NC43Ni0xLjEuNTEtMi4wMiwxLjIyLTIuNzQsMi4wOS0uNzMuODgtMS4yNywxLjkxLTEuNjIsMy4xLS4zNSwxLjE3LS41MiwyLjQ2LS41MiwzLjhzLjE4LDIuNjUuNTQsMy44MWMuMzYsMS4xNi45NCwyLjE4LDEuNzMsMy4wMy43OS44NSwxLjc5LDEuNTIsMywxLjk5LDEuMi40NiwyLjY1LjcsNC4zMi43LDMuNDUsMCw1LjI2LS43OCw2LjAxLTEuMTkuMTQtLjA4LjI2LS4yLjEtLjU3bC0uNzgtMi4xOGMtLjEyLS4zMy0uNDUtLjIxLS40NS0uMjEtLjg1LjMyLTIuMDYuODgtNC45Ljg4LTEuODUsMC0zLjIyLS41NS00LjA4LTEuNDEtLjg4LS44Ny0xLjMyLTIuMTUtMS4zOC0zLjk3aDExLjkycy4zMiwwLC4zNS0uM2MuMDItLjEzLjQxLTIuNDUtLjM2LTUuMTNoMFpNMTcyLjM4LDY1LjY0Yy4xNy0xLjEzLjQ4LTIuMDguOTYtMi44MS43My0xLjEyLDEuODQtMS43MywzLjQxLTEuNzNzMi42LjYxLDMuMzQsMS43M2MuNDkuNzMuNywxLjcyLjc5LDIuODFoLTguNSwwWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNODguNzQsNjMuMTVjLS4zLTEuMTMtMS4wNC0yLjI3LTEuNTMtMi43OS0uNzctLjgyLTEuNTItMS40MS0yLjI3LTEuNzItLjk4LS40Mi0yLjE0LS43LTMuNDItLjctMS40OSwwLTIuODQuMjUtMy45NC43Ni0xLjEuNTEtMi4wMiwxLjIyLTIuNzQsMi4wOS0uNzMuODgtMS4yNywxLjkxLTEuNjIsMy4xLS4zNSwxLjE3LS41MiwyLjQ2LS41MiwzLjhzLjE4LDIuNjUuNTQsMy44MWMuMzYsMS4xNi45NCwyLjE4LDEuNzIsMy4wMy43OS44NSwxLjc5LDEuNTIsMywxLjk5LDEuMi40NiwyLjY1LjcsNC4zMy43LDMuNDUsMCw1LjI2LS43OCw2LjAxLTEuMTkuMTMtLjA4LjI2LS4yLjEtLjU3bC0uNzgtMi4xOGMtLjEyLS4zMy0uNDUtLjIxLS40NS0uMjEtLjg1LjMyLTIuMDYuODgtNC45Ljg4LTEuODQsMC0zLjIyLS41NS00LjA4LTEuNDEtLjg4LS44Ny0xLjMyLTIuMTUtMS4zOC0zLjk3aDExLjkycy4zMiwwLC4zNS0uM2MuMDItLjEzLjQxLTIuNDUtLjM2LTUuMTNaTTc2Ljg4LDY1LjY0Yy4xNy0xLjEzLjQ4LTIuMDguOTYtMi44MS43My0xLjEyLDEuODQtMS43MywzLjQxLTEuNzNzMi42LjYxLDMuMzQsMS43M2MuNDkuNzMuNywxLjcyLjc5LDIuODFoLTguNSwwWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNTUuODUsNjUuMDdjLS40OC0uMDQtMS4xMS0uMDUtMS44Ni0uMDUtMS4wMiwwLTIuMDEuMTMtMi45My4zOC0uOTMuMjUtMS43Ny42NC0yLjQ5LDEuMTYtLjczLjUyLTEuMzEsMS4xOC0xLjczLDEuOTctLjQyLjc5LS42NCwxLjcxLS42NCwyLjc1cy4xOCwxLjk3LjU0LDIuNzJjLjM2Ljc2Ljg4LDEuMzgsMS41NiwxLjg3LjY3LjQ4LDEuNDguODQsMi40MywxLjA1Ljk0LjIxLDIsLjMzLDMuMTYuMzMsMS4yMiwwLDIuNDQtLjExLDMuNjItLjMsMS4xNy0uMiwyLjYxLS40OSwzLS41OC40LS4wOS44NC0uMjEuODQtLjIxLjI5LS4wOC4yNy0uMzkuMjctLjM5di0xMC45MWMwLTIuMzktLjY0LTQuMTYtMS45LTUuMjYtMS4yNS0xLjEtMy4wOS0xLjY1LTUuNDgtMS42NS0uODksMC0yLjM0LjEyLTMuMi4yOSwwLDAtMi42LjUxLTMuNjcsMS4zNSwwLDAtLjIzLjE0LS4xMS40OGwuODUsMi4yN2MuMTEuMjkuMzkuMi4zOS4yLDAsMCwuMDktLjA0LjItLjEsMi4yOS0xLjI1LDUuMTktMS4yMSw1LjE5LTEuMjEsMS4yOCwwLDIuMjguMjYsMi45NS43Ny42NS41Ljk4LDEuMjUuOTgsMi44NHYuNTFjLTEuMDItLjE1LTEuOTctLjIzLTEuOTctLjIzdi0uMDJaTTUxLjEsNzMuNDVjLS40Ny0uMzctLjU0LS40Ny0uNjktLjcxLS4yMy0uMzYtLjM2LS44OC0uMzYtMS41NSwwLTEuMDQuMzUtMS44LDEuMDctMi4zMSwwLDAsMS4wMy0uODksMy40Ni0uODYsMS43MS4wMiwzLjI0LjI3LDMuMjQuMjd2NS40MnMtMS41MS4zMi0zLjIyLjQzYy0yLjQzLjE0LTMuNS0uNy0zLjQ5LS43aDBaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNTIuMDIsNTguOTJjLjA5LS4yNy0uMS0uNC0uMTgtLjQzLS4yLS4wOC0xLjIyLS4yOS0yLS4zNC0xLjUtLjA5LTIuMzMuMTYtMy4wOC40OS0uNzQuMzMtMS41Ni44Ny0yLjAyLDEuNDl2LTEuNDVjMC0uMi0uMTQtLjM2LS4zNC0uMzZoLTMuMDVjLS4yLDAtLjM0LjE2LS4zNC4zNnYxNy43OWMwLC4yLjE2LjM2LjM2LjM2aDMuMTRjLjIsMCwuMzYtLjE2LjM2LS4zNnYtOC44OGMwLTEuMTkuMTQtMi4zOC4zOS0zLjEzLjI2LS43NC42MS0xLjMzLDEuMDQtMS43NS40My0uNDIuOTMtLjcyLDEuNDctLjg4LjU1LS4xNywxLjE2LS4yMywxLjYtLjIzLjYyLDAsMS4zMS4xNiwxLjMxLjE2LjIzLjAyLjM2LS4xMS40NC0uMzMuMi0uNTQuNzktMi4xOC45LTIuNWgtLjAyWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTIyLjYyLDUwLjY4Yy0uMzgtLjEyLS43My0uMi0xLjE4LS4yOC0uNDYtLjA4LTEuMDEtLjEzLTEuNjItLjEzLTIuMTUsMC0zLjg2LjYxLTUuMDUsMS44MS0xLjE5LDEuMTktMiwzLjAyLTIuNCw1LjRsLS4xNC44MWgtMi43MXMtLjMzLS4wMi0uNC4zNWwtLjQ1LDIuNDhjLS4wMy4yMy4wNy4zOS4zOS4zOWgyLjYzbC0yLjY4LDE0LjkyYy0uMjEsMS4yLS40NSwyLjE5LS43MSwyLjk0LS4yNi43NC0uNTIsMS4yOS0uODMsMS42OS0uMy4zOS0uNi42Ny0xLjA5Ljg1LS40MS4xNC0uODguMi0xLjQxLjItLjI5LDAtLjY3LS4wNS0uOTYtLjExLS4yOC0uMDUtLjQzLS4xMi0uNjQtLjIxLDAsMC0uMzEtLjEyLS40My4xOS0uMS4yNS0uOCwyLjE4LS44OCwyLjQzLS4wOC4yMy4wNC40Mi4xOC40OC4zNS4xMy42MS4yLDEuMDkuMzIuNjcuMTYsMS4yMi4xNywxLjc1LjE3LDEuMSwwLDIuMS0uMTUsMi45My0uNDUuODQtLjMsMS41Ni0uODIsMi4yMS0xLjUzLjctLjc3LDEuMTMtMS41NywxLjU1LTIuNjcuNDItMS4wOS43Ni0yLjQzLDEuMDUtNC4wMWwyLjY4LTE1LjJoMy45M3MuMzMuMDIuNC0uMzVsLjQ1LTIuNDhjLjAzLS4yMy0uMDctLjM5LS4zOS0uMzloLTMuODFjLjAyLS4wOC4xOS0xLjQzLjYzLTIuNjkuMTktLjU0LjU0LS45OC44NC0xLjI3LjI5LS4yOS42My0uNSwxLS42Mi4zOC0uMTIuODEtLjE4LDEuMjgtLjE4LjM2LDAsLjcxLjA1Ljk4LjEuMzcuMDguNTEuMTIuNjEuMTUuMzkuMTIuNDQsMCwuNTEtLjE4bC45MS0yLjVjLjA5LS4yNy0uMTQtLjM5LS4yMi0uNDJoMFoiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTY5LjM1LDc2LjQ3YzAsLjItLjE0LjM2LS4zNC4zNmgtMy4xNmMtLjIsMC0uMzQtLjE2LS4zNC0uMzZ2LTI1LjQ1YzAtLjIuMTQtLjM2LjM0LS4zNmgzLjE2Yy4yLDAsLjM0LjE2LjM0LjM2djI1LjQ1WiIvPgogIDwvZz4KPC9zdmc+" alt="" width="44" height="44" decoding="async"></span>
-                            <h4 class="cert-title">Salesforce Certified Agentforce Specialist</h4>
-                            <p class="cert-issuer">Salesforce</p>
-                            <p class="cert-date">Issued Aug 2025</p>
-                        </div>
-                        <div class="cert-card">
-                            <span class="issuer-logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUwMCA0ODAgMTQ1MCAxNTUwIj48cGF0aCBmaWxsPSIjMDAwIiBkPSJtMTg3Ni41MzQwNTk3MzU2ODQ0MjMsMTcxNi44MzE0MjI2NzcwNjM1MjlsLTQ5LjEzODAzODkwNTk4NTAxMy00Mi45OTc3ODkzNDk4MTA3NzNjLTEwNy40OTI0NjgwNjc2MzQwMzYsMTQ0LjM1MDAwNzg2MDc5NzYzMi0yNDguNzcwMzQ1ODQzNDQ4MDEzLDIyMS4xMjkxOTYzMDUyNzkwMzgtNDAyLjMzNjc0Mzk1OTQzNjcxNywyMjEuMTI5MTk2MzA1Mjc5MDM4LTI3My4zMzkzNjUyOTYyNjk1MzQsMC00NDguNDAyNjUyNzgwMzIxNjYtMjU3Ljk4MjcyNTQ4NDgyNzgyNC00NDguNDAyNjUyNzgwMzIxNjYtNjYwLjMxOTQ2OTQ0NDExNTM4NCwwLTQwMi4zMzI3MzMzNDU1MjcyMzEsMTgxLjIwNzU0NzY1NDI1OTU0Mi02NjkuNTMxODQ5MDg1NDY5NzMsNDQ1LjMzMDUyMjY5NTIxNDMxMy02NjkuNTMxODQ5MDg1NDY5NzMsMTUwLjQ5NDI2ODAzMTE3OTY3MiwwLDI5Ny45MTY0MDU5NzY5MTAwMjgsODUuOTk1NTc4Njk5NDQ2OTI0LDM1Ni4yNzA4MzUxMzgyNjA3MzYsMjE0Ljk4ODk0Njc0ODY3OTE1NS0zMC43MTMyNzk2MjMwNzk4Ny0yNy42NDExNDk1MzgxMTA3NjctNzAuNjQyOTQ5NTAxNTI1NDM2LTQyLjk5Nzc4OTM0OTc4NTMwNy0xMTkuNzgwOTg4NDA3ODA4NzYzLTQyLjk5Nzc4OTM0OTc4NTMwNy0xMDEuMzQ4MjA3ODk3MzY4NDExLDAtMTc4LjEzNTQxNzU2OTEyMzA5Miw3My43MDcwNTgzNTkyNzU4MzQtMTc4LjEzNTQxNzU2OTEyMzA5MiwxNzUuMDU5Mjc2ODcwNDExODUsMCw5OC4yODAwODg0MjYwMTc3NTUsNzkuODUxMzE4NTI5Mzg1MDI2LDE3OC4xMzE0MDY5NTUzNzczMTUsMTgxLjIwNzU0NzY1NDIzMDQzOSwxNzguMTMxNDA2OTU1Mzc3MzE1LDExMC41NjQ1OTgxNTI0NDMwNjgsMCwxOTAuNDE1OTE2NjgxNzk4OTktOTIuMTM1ODI4MjU1OTMwMzkyLDE5MC40MTU5MTY2ODE3OTg5OS0yMjEuMTI5MTk2MzA1MTUxNzA5LDAtMjE4LjA1NzA2NjIyMDA4NDM4LTIzMy40MTc3MTY2NDUzNDQ2MjYtMzg2Ljk3NjA5MzUzNDAyMzY3Ni01NDAuNTQyNDkxNjQ5Nzk0MTAxLTM4Ni45NzYwOTM1MzQwMjM2NzYtNDIwLjc2MTUwMzI0MjM0OTEzNiwwLTczMC45NTQzOTc3MTgyMTgzODgsMzI4LjYyMTY2NDM3MjY2MjA1My03MzAuOTU0Mzk3NzE4MjE4Mzg4LDc2MS42NzE2ODc5NTUxNjQwODksMCw0MzYuMTE0MTMyNDQwMTMyMzgsMzE2LjMzNzE1NDY0NjA4Mzk0NSw3NDkuMzgzMTY3NjE0OTE2NjAxLDc0OS4zODcxNzgyMjg1OTMyNTcsNzQ5LjM4MzE2NzYxNDkxNjYwMSwyMzMuNDA5Njk1NDE3ODc0OSwwLDQxNy42ODkzNzMxNTcyNDE3ODktOTIuMTM1ODI4MjU2MDkwNDYzLDU0Ni42Nzg3MzA1OTI1OS0yNzYuNDExNDk1MzgxNDcxNDY4WiIvPjwvc3ZnPg==" alt="" width="44" height="44" decoding="async"></span>
-                            <h4 class="cert-title">PSA Sysadmin Certification</h4>
-                            <p class="cert-issuer">Certinia</p>
-                            <p class="cert-date">Issued Nov 2023</p>
-                        </div>
-                        <div class="cert-card">
-                            <span class="issuer-logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iUHJpbWFyeSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMjA1LjczIDE0NCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbC1ydWxlOiBldmVub2RkOwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2ZmZjsKICAgICAgfQoKICAgICAgLmNscy0zIHsKICAgICAgICBmaWxsOiAjMDBiM2ZmOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iX0dyb3VwXyIgZGF0YS1uYW1lPSImYW1wO2x0O0dyb3VwJmFtcDtndDsiPgogICAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJNODUuNjIsMTUuNzFjNi42NC02LjkxLDE1Ljg3LTExLjIsMjYuMDktMTEuMiwxMy41OCwwLDI1LjQzLDcuNTcsMzEuNzQsMTguODEsNS40OS0yLjQ1LDExLjU2LTMuODIsMTcuOTQtMy44MiwyNC40OSwwLDQ0LjM1LDIwLjAzLDQ0LjM1LDQ0Ljc0cy0xOS44Niw0NC43NC00NC4zNSw0NC43NGMtMi45OSwwLTUuOTEtLjMtOC43NC0uODctNS41Niw5LjkxLTE2LjE1LDE2LjYxLTI4LjMsMTYuNjEtNS4wOSwwLTkuOS0xLjE3LTE0LjE4LTMuMjctNS42MywxMy4yNS0xOC43NSwyMi41NC0zNC4wNSwyMi41NHMtMjkuNS0xMC4wOC0zNC43MS0yNC4yMWMtMi4yOC40OC00LjY0LjczLTcuMDYuNzNDMTUuMzgsMTIwLjUyLDAsMTA0Ljk5LDAsODUuODNjMC0xMi44NCw2LjkxLTI0LjA1LDE3LjE3LTMwLjA1LTIuMTItNC44Ny0zLjI5LTEwLjIzLTMuMjktMTUuODdDMTMuODksMTcuODcsMzEuNzgsMCw1My44NSwwYzEyLjk2LDAsMjQuNDcsNi4xNiwzMS43NywxNS43MVoiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTI5LjgxLDc0LjY4Yy0uMTMuMzQuMDUuNDEuMDkuNDcuMzkuMjguNzguNDgsMS4xNy43MSwyLjA5LDEuMTEsNC4wOCwxLjQ0LDYuMTUsMS40NCw0LjIyLDAsNi44NC0yLjI1LDYuODQtNS44NnYtLjA3YzAtMy4zNC0yLjk2LTQuNTYtNS43My01LjQ0bC0uMzYtLjExYy0yLjA5LS42OC0zLjktMS4yNy0zLjktMi42NXYtLjA3YzAtMS4xOCwxLjA2LTIuMDUsMi42OS0yLjA1LDEuODIsMCwzLjk3LjYsNS4zNiwxLjM3LDAsMCwuNDEuMjYuNTYtLjEzLjA4LS4yMS43OS0yLjExLjg1LTIuMzEuMDgtLjIyLS4wNi0uMzktLjItLjQ4LTEuNTktLjk3LTMuNzgtMS42My02LjA1LTEuNjNoLS40MmMtMy44NiwwLTYuNTYsMi4zNC02LjU2LDUuNjh2LjA3YzAsMy41MiwyLjk4LDQuNjcsNS43Niw1LjQ3bC40NS4xNGMyLjAzLjYyLDMuNzgsMS4xNiwzLjc4LDIuNTl2LjA3YzAsMS4zMS0xLjE0LDIuMjgtMi45NywyLjI4LS43MSwwLTIuOTktLjAyLTUuNDMtMS41Ni0uMjktLjE3LS40Ny0uMjktLjctLjQ0LS4xMi0uMDgtLjQyLS4yLS41NS4xOWwtLjgzLDIuMzF2LjAyWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNOTEuNTksNzQuNjhjLS4xMy4zNC4wNS40MS4wOS40Ny4zOS4yOC43OC40OCwxLjE3LjcxLDIuMSwxLjExLDQuMDgsMS40NCw2LjE1LDEuNDQsNC4yMiwwLDYuODQtMi4yNSw2Ljg0LTUuODZ2LS4wN2MwLTMuMzQtMi45Ni00LjU2LTUuNzMtNS40NGwtLjM2LS4xMWMtMi4wOS0uNjgtMy45LTEuMjctMy45LTIuNjV2LS4wN2MwLTEuMTgsMS4wNi0yLjA1LDIuNjktMi4wNSwxLjgxLDAsMy45Ny42LDUuMzYsMS4zNywwLDAsLjQxLjI2LjU2LS4xMy4wOC0uMjEuNzktMi4xMS44NS0yLjMxLjA4LS4yMi0uMDYtLjM5LS4yLS40OC0xLjU5LS45Ny0zLjc4LTEuNjMtNi4wNS0xLjYzaC0uNDJjLTMuODYsMC02LjU2LDIuMzQtNi41Niw1LjY4di4wN2MwLDMuNTIsMi45OCw0LjY3LDUuNzYsNS40N2wuNDUuMTRjMi4wMy42MiwzLjc4LDEuMTYsMy43OCwyLjU5di4wN2MwLDEuMzEtMS4xNCwyLjI4LTIuOTcsMi4yOC0uNzEsMC0yLjk5LS4wMi01LjQ0LTEuNTYtLjI5LS4xNy0uNDctLjI5LS43LS40NC0uMDgtLjA1LS40My0uMTktLjU1LjE5bC0uODMsMi4zMXYuMDJaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xMzcuMjksNjMuODFjLS4zNS0xLjE3LS44OC0yLjItMS42LTMuMDYtLjcyLS44Ni0xLjYzLTEuNTYtMi43MS0yLjA2LTEuMDctLjUxLTIuMzQtLjc2LTMuNzctLjc2cy0yLjcuMjYtMy43OC43NmMtMS4wNy41LTEuOTksMS4xOS0yLjcxLDIuMDYtLjcyLjg2LTEuMjUsMS44OS0xLjYsMy4wNi0uMzUsMS4xNi0uNTIsMi40My0uNTIsMy43OXMuMTcsMi42Mi41MiwzLjc5Yy4zNSwxLjE3Ljg4LDIuMiwxLjYsMy4wNi43Mi44NiwxLjYzLDEuNTUsMi43MSwyLjA0LDEuMDguNDksMi4zNS43NCwzLjc4Ljc0czIuNy0uMjUsMy43Ny0uNzRjMS4wNy0uNDksMS45OS0xLjE4LDIuNzEtMi4wNHMxLjI1LTEuODksMS42LTMuMDZjLjM1LTEuMTYuNTItMi40My41Mi0zLjc5cy0uMTctMi42Mi0uNTItMy43OVpNMTMzLjc2LDY3LjU5YzAsMi4wNC0uMzgsMy42NS0xLjEzLDQuNzktLjc0LDEuMTMtMS44NywxLjY3LTMuNDMsMS42N3MtMi42OC0uNTQtMy40Mi0xLjY3Yy0uNzQtMS4xMy0xLjExLTIuNzUtMS4xMS00Ljc5cy4zOC0zLjY0LDEuMTEtNC43N2MuNzMtMS4xMiwxLjg1LTEuNjYsMy40Mi0xLjY2czIuNjguNTQsMy40MywxLjY2Yy43NSwxLjEzLDEuMTMsMi43MywxLjEzLDQuNzdaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNjYuMjEsNzMuNTFjLS4xMS0uMzQtLjQ1LS4yMS0uNDUtLjIxLS41MS4yLTEuMDYuMzgtMS42NC40Ny0uNTkuMDktMS4yNC4xNC0xLjkzLjE0LTEuNywwLTMuMDYtLjUxLTQuMDMtMS41MS0uOTgtMS4wMS0xLjUyLTIuNjItMS41MS00LjgyLDAtMiwuNDktMy40OSwxLjM1LTQuNjQuODUtMS4xMywyLjE3LTEuNzIsMy45MS0xLjcyLDEuNDUsMCwyLjU2LjE3LDMuNzMuNTQsMCwwLC4yNy4xMi40MS0uMjQuMzEtLjg1LjU0LTEuNDcuODctMi40LjA5LS4yNy0uMTQtLjM5LS4yMi0uNDItLjQ1LS4xOC0xLjUzLS40Ny0yLjM1LS42LS43Ni0uMTEtMS42NS0uMTctMi42NS0uMTctMS40OCwwLTIuOC4yNS0zLjkzLjc2LTEuMTMuNS0yLjA4LDEuMTktMi44MywyLjA2LS43Ni44Ni0xLjMzLDEuODktMS43MiwzLjA2LS4zOSwxLjE2LS41NywyLjQ0LS41NywzLjc5LDAsMi45My43OSw1LjI4LDIuMzQsNy4wMSwxLjU2LDEuNzQsMy45LDIuNjIsNi45NSwyLjYyLDEuODEsMCwzLjY2LS4zNiw0Ljk5LS44OSwwLDAsLjI2LS4xMi4xNC0uNDJsLS44Ni0yLjM5aDBaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xODQuMjQsNjMuMTVjLS4zLTEuMTMtMS4wNC0yLjI3LTEuNTMtMi43OS0uNzctLjgyLTEuNTItMS40MS0yLjI3LTEuNzItLjk4LS40Mi0yLjE0LS43LTMuNDItLjctMS40OSwwLTIuODQuMjUtMy45NC43Ni0xLjEuNTEtMi4wMiwxLjIyLTIuNzQsMi4wOS0uNzMuODgtMS4yNywxLjkxLTEuNjIsMy4xLS4zNSwxLjE3LS41MiwyLjQ2LS41MiwzLjhzLjE4LDIuNjUuNTQsMy44MWMuMzYsMS4xNi45NCwyLjE4LDEuNzMsMy4wMy43OS44NSwxLjc5LDEuNTIsMywxLjk5LDEuMi40NiwyLjY1LjcsNC4zMi43LDMuNDUsMCw1LjI2LS43OCw2LjAxLTEuMTkuMTQtLjA4LjI2LS4yLjEtLjU3bC0uNzgtMi4xOGMtLjEyLS4zMy0uNDUtLjIxLS40NS0uMjEtLjg1LjMyLTIuMDYuODgtNC45Ljg4LTEuODUsMC0zLjIyLS41NS00LjA4LTEuNDEtLjg4LS44Ny0xLjMyLTIuMTUtMS4zOC0zLjk3aDExLjkycy4zMiwwLC4zNS0uM2MuMDItLjEzLjQxLTIuNDUtLjM2LTUuMTNoMFpNMTcyLjM4LDY1LjY0Yy4xNy0xLjEzLjQ4LTIuMDguOTYtMi44MS43My0xLjEyLDEuODQtMS43MywzLjQxLTEuNzNzMi42LjYxLDMuMzQsMS43M2MuNDkuNzMuNywxLjcyLjc5LDIuODFoLTguNSwwWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNODguNzQsNjMuMTVjLS4zLTEuMTMtMS4wNC0yLjI3LTEuNTMtMi43OS0uNzctLjgyLTEuNTItMS40MS0yLjI3LTEuNzItLjk4LS40Mi0yLjE0LS43LTMuNDItLjctMS40OSwwLTIuODQuMjUtMy45NC43Ni0xLjEuNTEtMi4wMiwxLjIyLTIuNzQsMi4wOS0uNzMuODgtMS4yNywxLjkxLTEuNjIsMy4xLS4zNSwxLjE3LS41MiwyLjQ2LS41MiwzLjhzLjE4LDIuNjUuNTQsMy44MWMuMzYsMS4xNi45NCwyLjE4LDEuNzIsMy4wMy43OS44NSwxLjc5LDEuNTIsMywxLjk5LDEuMi40NiwyLjY1LjcsNC4zMy43LDMuNDUsMCw1LjI2LS43OCw2LjAxLTEuMTkuMTMtLjA4LjI2LS4yLjEtLjU3bC0uNzgtMi4xOGMtLjEyLS4zMy0uNDUtLjIxLS40NS0uMjEtLjg1LjMyLTIuMDYuODgtNC45Ljg4LTEuODQsMC0zLjIyLS41NS00LjA4LTEuNDEtLjg4LS44Ny0xLjMyLTIuMTUtMS4zOC0zLjk3aDExLjkycy4zMiwwLC4zNS0uM2MuMDItLjEzLjQxLTIuNDUtLjM2LTUuMTNaTTc2Ljg4LDY1LjY0Yy4xNy0xLjEzLjQ4LTIuMDguOTYtMi44MS43My0xLjEyLDEuODQtMS43MywzLjQxLTEuNzNzMi42LjYxLDMuMzQsMS43M2MuNDkuNzMuNywxLjcyLjc5LDIuODFoLTguNSwwWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNTUuODUsNjUuMDdjLS40OC0uMDQtMS4xMS0uMDUtMS44Ni0uMDUtMS4wMiwwLTIuMDEuMTMtMi45My4zOC0uOTMuMjUtMS43Ny42NC0yLjQ5LDEuMTYtLjczLjUyLTEuMzEsMS4xOC0xLjczLDEuOTctLjQyLjc5LS42NCwxLjcxLS42NCwyLjc1cy4xOCwxLjk3LjU0LDIuNzJjLjM2Ljc2Ljg4LDEuMzgsMS41NiwxLjg3LjY3LjQ4LDEuNDguODQsMi40MywxLjA1Ljk0LjIxLDIsLjMzLDMuMTYuMzMsMS4yMiwwLDIuNDQtLjExLDMuNjItLjMsMS4xNy0uMiwyLjYxLS40OSwzLS41OC40LS4wOS44NC0uMjEuODQtLjIxLjI5LS4wOC4yNy0uMzkuMjctLjM5di0xMC45MWMwLTIuMzktLjY0LTQuMTYtMS45LTUuMjYtMS4yNS0xLjEtMy4wOS0xLjY1LTUuNDgtMS42NS0uODksMC0yLjM0LjEyLTMuMi4yOSwwLDAtMi42LjUxLTMuNjcsMS4zNSwwLDAtLjIzLjE0LS4xMS40OGwuODUsMi4yN2MuMTEuMjkuMzkuMi4zOS4yLDAsMCwuMDktLjA0LjItLjEsMi4yOS0xLjI1LDUuMTktMS4yMSw1LjE5LTEuMjEsMS4yOCwwLDIuMjguMjYsMi45NS43Ny42NS41Ljk4LDEuMjUuOTgsMi44NHYuNTFjLTEuMDItLjE1LTEuOTctLjIzLTEuOTctLjIzdi0uMDJaTTUxLjEsNzMuNDVjLS40Ny0uMzctLjU0LS40Ny0uNjktLjcxLS4yMy0uMzYtLjM2LS44OC0uMzYtMS41NSwwLTEuMDQuMzUtMS44LDEuMDctMi4zMSwwLDAsMS4wMy0uODksMy40Ni0uODYsMS43MS4wMiwzLjI0LjI3LDMuMjQuMjd2NS40MnMtMS41MS4zMi0zLjIyLjQzYy0yLjQzLjE0LTMuNS0uNy0zLjQ5LS43aDBaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNTIuMDIsNTguOTJjLjA5LS4yNy0uMS0uNC0uMTgtLjQzLS4yLS4wOC0xLjIyLS4yOS0yLS4zNC0xLjUtLjA5LTIuMzMuMTYtMy4wOC40OS0uNzQuMzMtMS41Ni44Ny0yLjAyLDEuNDl2LTEuNDVjMC0uMi0uMTQtLjM2LS4zNC0uMzZoLTMuMDVjLS4yLDAtLjM0LjE2LS4zNC4zNnYxNy43OWMwLC4yLjE2LjM2LjM2LjM2aDMuMTRjLjIsMCwuMzYtLjE2LjM2LS4zNnYtOC44OGMwLTEuMTkuMTQtMi4zOC4zOS0zLjEzLjI2LS43NC42MS0xLjMzLDEuMDQtMS43NS40My0uNDIuOTMtLjcyLDEuNDctLjg4LjU1LS4xNywxLjE2LS4yMywxLjYtLjIzLjYyLDAsMS4zMS4xNiwxLjMxLjE2LjIzLjAyLjM2LS4xMS40NC0uMzMuMi0uNTQuNzktMi4xOC45LTIuNWgtLjAyWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTIyLjYyLDUwLjY4Yy0uMzgtLjEyLS43My0uMi0xLjE4LS4yOC0uNDYtLjA4LTEuMDEtLjEzLTEuNjItLjEzLTIuMTUsMC0zLjg2LjYxLTUuMDUsMS44MS0xLjE5LDEuMTktMiwzLjAyLTIuNCw1LjRsLS4xNC44MWgtMi43MXMtLjMzLS4wMi0uNC4zNWwtLjQ1LDIuNDhjLS4wMy4yMy4wNy4zOS4zOS4zOWgyLjYzbC0yLjY4LDE0LjkyYy0uMjEsMS4yLS40NSwyLjE5LS43MSwyLjk0LS4yNi43NC0uNTIsMS4yOS0uODMsMS42OS0uMy4zOS0uNi42Ny0xLjA5Ljg1LS40MS4xNC0uODguMi0xLjQxLjItLjI5LDAtLjY3LS4wNS0uOTYtLjExLS4yOC0uMDUtLjQzLS4xMi0uNjQtLjIxLDAsMC0uMzEtLjEyLS40My4xOS0uMS4yNS0uOCwyLjE4LS44OCwyLjQzLS4wOC4yMy4wNC40Mi4xOC40OC4zNS4xMy42MS4yLDEuMDkuMzIuNjcuMTYsMS4yMi4xNywxLjc1LjE3LDEuMSwwLDIuMS0uMTUsMi45My0uNDUuODQtLjMsMS41Ni0uODIsMi4yMS0xLjUzLjctLjc3LDEuMTMtMS41NywxLjU1LTIuNjcuNDItMS4wOS43Ni0yLjQzLDEuMDUtNC4wMWwyLjY4LTE1LjJoMy45M3MuMzMuMDIuNC0uMzVsLjQ1LTIuNDhjLjAzLS4yMy0uMDctLjM5LS4zOS0uMzloLTMuODFjLjAyLS4wOC4xOS0xLjQzLjYzLTIuNjkuMTktLjU0LjU0LS45OC44NC0xLjI3LjI5LS4yOS42My0uNSwxLS42Mi4zOC0uMTIuODEtLjE4LDEuMjgtLjE4LjM2LDAsLjcxLjA1Ljk4LjEuMzcuMDguNTEuMTIuNjEuMTUuMzkuMTIuNDQsMCwuNTEtLjE4bC45MS0yLjVjLjA5LS4yNy0uMTQtLjM5LS4yMi0uNDJoMFoiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTY5LjM1LDc2LjQ3YzAsLjItLjE0LjM2LS4zNC4zNmgtMy4xNmMtLjIsMC0uMzQtLjE2LS4zNC0uMzZ2LTI1LjQ1YzAtLjIuMTQtLjM2LjM0LS4zNmgzLjE2Yy4yLDAsLjM0LjE2LjM0LjM2djI1LjQ1WiIvPgogIDwvZz4KPC9zdmc+" alt="" width="44" height="44" decoding="async"></span>
-                            <h4 class="cert-title">Salesforce Certified Administrator (SCA)</h4>
-                            <p class="cert-issuer">Salesforce</p>
-                            <p class="cert-date">Issued Sep 2022</p>
-                        </div>
-                        <div class="cert-card">
-                            <span class="issuer-logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iUHJpbWFyeSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMjA1LjczIDE0NCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbC1ydWxlOiBldmVub2RkOwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2ZmZjsKICAgICAgfQoKICAgICAgLmNscy0zIHsKICAgICAgICBmaWxsOiAjMDBiM2ZmOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iX0dyb3VwXyIgZGF0YS1uYW1lPSImYW1wO2x0O0dyb3VwJmFtcDtndDsiPgogICAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJNODUuNjIsMTUuNzFjNi42NC02LjkxLDE1Ljg3LTExLjIsMjYuMDktMTEuMiwxMy41OCwwLDI1LjQzLDcuNTcsMzEuNzQsMTguODEsNS40OS0yLjQ1LDExLjU2LTMuODIsMTcuOTQtMy44MiwyNC40OSwwLDQ0LjM1LDIwLjAzLDQ0LjM1LDQ0Ljc0cy0xOS44Niw0NC43NC00NC4zNSw0NC43NGMtMi45OSwwLTUuOTEtLjMtOC43NC0uODctNS41Niw5LjkxLTE2LjE1LDE2LjYxLTI4LjMsMTYuNjEtNS4wOSwwLTkuOS0xLjE3LTE0LjE4LTMuMjctNS42MywxMy4yNS0xOC43NSwyMi41NC0zNC4wNSwyMi41NHMtMjkuNS0xMC4wOC0zNC43MS0yNC4yMWMtMi4yOC40OC00LjY0LjczLTcuMDYuNzNDMTUuMzgsMTIwLjUyLDAsMTA0Ljk5LDAsODUuODNjMC0xMi44NCw2LjkxLTI0LjA1LDE3LjE3LTMwLjA1LTIuMTItNC44Ny0zLjI5LTEwLjIzLTMuMjktMTUuODdDMTMuODksMTcuODcsMzEuNzgsMCw1My44NSwwYzEyLjk2LDAsMjQuNDcsNi4xNiwzMS43NywxNS43MVoiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTI5LjgxLDc0LjY4Yy0uMTMuMzQuMDUuNDEuMDkuNDcuMzkuMjguNzguNDgsMS4xNy43MSwyLjA5LDEuMTEsNC4wOCwxLjQ0LDYuMTUsMS40NCw0LjIyLDAsNi44NC0yLjI1LDYuODQtNS44NnYtLjA3YzAtMy4zNC0yLjk2LTQuNTYtNS43My01LjQ0bC0uMzYtLjExYy0yLjA5LS42OC0zLjktMS4yNy0zLjktMi42NXYtLjA3YzAtMS4xOCwxLjA2LTIuMDUsMi42OS0yLjA1LDEuODIsMCwzLjk3LjYsNS4zNiwxLjM3LDAsMCwuNDEuMjYuNTYtLjEzLjA4LS4yMS43OS0yLjExLjg1LTIuMzEuMDgtLjIyLS4wNi0uMzktLjItLjQ4LTEuNTktLjk3LTMuNzgtMS42My02LjA1LTEuNjNoLS40MmMtMy44NiwwLTYuNTYsMi4zNC02LjU2LDUuNjh2LjA3YzAsMy41MiwyLjk4LDQuNjcsNS43Niw1LjQ3bC40NS4xNGMyLjAzLjYyLDMuNzgsMS4xNiwzLjc4LDIuNTl2LjA3YzAsMS4zMS0xLjE0LDIuMjgtMi45NywyLjI4LS43MSwwLTIuOTktLjAyLTUuNDMtMS41Ni0uMjktLjE3LS40Ny0uMjktLjctLjQ0LS4xMi0uMDgtLjQyLS4yLS41NS4xOWwtLjgzLDIuMzF2LjAyWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNOTEuNTksNzQuNjhjLS4xMy4zNC4wNS40MS4wOS40Ny4zOS4yOC43OC40OCwxLjE3LjcxLDIuMSwxLjExLDQuMDgsMS40NCw2LjE1LDEuNDQsNC4yMiwwLDYuODQtMi4yNSw2Ljg0LTUuODZ2LS4wN2MwLTMuMzQtMi45Ni00LjU2LTUuNzMtNS40NGwtLjM2LS4xMWMtMi4wOS0uNjgtMy45LTEuMjctMy45LTIuNjV2LS4wN2MwLTEuMTgsMS4wNi0yLjA1LDIuNjktMi4wNSwxLjgxLDAsMy45Ny42LDUuMzYsMS4zNywwLDAsLjQxLjI2LjU2LS4xMy4wOC0uMjEuNzktMi4xMS44NS0yLjMxLjA4LS4yMi0uMDYtLjM5LS4yLS40OC0xLjU5LS45Ny0zLjc4LTEuNjMtNi4wNS0xLjYzaC0uNDJjLTMuODYsMC02LjU2LDIuMzQtNi41Niw1LjY4di4wN2MwLDMuNTIsMi45OCw0LjY3LDUuNzYsNS40N2wuNDUuMTRjMi4wMy42MiwzLjc4LDEuMTYsMy43OCwyLjU5di4wN2MwLDEuMzEtMS4xNCwyLjI4LTIuOTcsMi4yOC0uNzEsMC0yLjk5LS4wMi01LjQ0LTEuNTYtLjI5LS4xNy0uNDctLjI5LS43LS40NC0uMDgtLjA1LS40My0uMTktLjU1LjE5bC0uODMsMi4zMXYuMDJaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xMzcuMjksNjMuODFjLS4zNS0xLjE3LS44OC0yLjItMS42LTMuMDYtLjcyLS44Ni0xLjYzLTEuNTYtMi43MS0yLjA2LTEuMDctLjUxLTIuMzQtLjc2LTMuNzctLjc2cy0yLjcuMjYtMy43OC43NmMtMS4wNy41LTEuOTksMS4xOS0yLjcxLDIuMDYtLjcyLjg2LTEuMjUsMS44OS0xLjYsMy4wNi0uMzUsMS4xNi0uNTIsMi40My0uNTIsMy43OXMuMTcsMi42Mi41MiwzLjc5Yy4zNSwxLjE3Ljg4LDIuMiwxLjYsMy4wNi43Mi44NiwxLjYzLDEuNTUsMi43MSwyLjA0LDEuMDguNDksMi4zNS43NCwzLjc4Ljc0czIuNy0uMjUsMy43Ny0uNzRjMS4wNy0uNDksMS45OS0xLjE4LDIuNzEtMi4wNHMxLjI1LTEuODksMS42LTMuMDZjLjM1LTEuMTYuNTItMi40My41Mi0zLjc5cy0uMTctMi42Mi0uNTItMy43OVpNMTMzLjc2LDY3LjU5YzAsMi4wNC0uMzgsMy42NS0xLjEzLDQuNzktLjc0LDEuMTMtMS44NywxLjY3LTMuNDMsMS42N3MtMi42OC0uNTQtMy40Mi0xLjY3Yy0uNzQtMS4xMy0xLjExLTIuNzUtMS4xMS00Ljc5cy4zOC0zLjY0LDEuMTEtNC43N2MuNzMtMS4xMiwxLjg1LTEuNjYsMy40Mi0xLjY2czIuNjguNTQsMy40MywxLjY2Yy43NSwxLjEzLDEuMTMsMi43MywxLjEzLDQuNzdaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNjYuMjEsNzMuNTFjLS4xMS0uMzQtLjQ1LS4yMS0uNDUtLjIxLS41MS4yLTEuMDYuMzgtMS42NC40Ny0uNTkuMDktMS4yNC4xNC0xLjkzLjE0LTEuNywwLTMuMDYtLjUxLTQuMDMtMS41MS0uOTgtMS4wMS0xLjUyLTIuNjItMS41MS00LjgyLDAtMiwuNDktMy40OSwxLjM1LTQuNjQuODUtMS4xMywyLjE3LTEuNzIsMy45MS0xLjcyLDEuNDUsMCwyLjU2LjE3LDMuNzMuNTQsMCwwLC4yNy4xMi40MS0uMjQuMzEtLjg1LjU0LTEuNDcuODctMi40LjA5LS4yNy0uMTQtLjM5LS4yMi0uNDItLjQ1LS4xOC0xLjUzLS40Ny0yLjM1LS42LS43Ni0uMTEtMS42NS0uMTctMi42NS0uMTctMS40OCwwLTIuOC4yNS0zLjkzLjc2LTEuMTMuNS0yLjA4LDEuMTktMi44MywyLjA2LS43Ni44Ni0xLjMzLDEuODktMS43MiwzLjA2LS4zOSwxLjE2LS41NywyLjQ0LS41NywzLjc5LDAsMi45My43OSw1LjI4LDIuMzQsNy4wMSwxLjU2LDEuNzQsMy45LDIuNjIsNi45NSwyLjYyLDEuODEsMCwzLjY2LS4zNiw0Ljk5LS44OSwwLDAsLjI2LS4xMi4xNC0uNDJsLS44Ni0yLjM5aDBaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xODQuMjQsNjMuMTVjLS4zLTEuMTMtMS4wNC0yLjI3LTEuNTMtMi43OS0uNzctLjgyLTEuNTItMS40MS0yLjI3LTEuNzItLjk4LS40Mi0yLjE0LS43LTMuNDItLjctMS40OSwwLTIuODQuMjUtMy45NC43Ni0xLjEuNTEtMi4wMiwxLjIyLTIuNzQsMi4wOS0uNzMuODgtMS4yNywxLjkxLTEuNjIsMy4xLS4zNSwxLjE3LS41MiwyLjQ2LS41MiwzLjhzLjE4LDIuNjUuNTQsMy44MWMuMzYsMS4xNi45NCwyLjE4LDEuNzMsMy4wMy43OS44NSwxLjc5LDEuNTIsMywxLjk5LDEuMi40NiwyLjY1LjcsNC4zMi43LDMuNDUsMCw1LjI2LS43OCw2LjAxLTEuMTkuMTQtLjA4LjI2LS4yLjEtLjU3bC0uNzgtMi4xOGMtLjEyLS4zMy0uNDUtLjIxLS40NS0uMjEtLjg1LjMyLTIuMDYuODgtNC45Ljg4LTEuODUsMC0zLjIyLS41NS00LjA4LTEuNDEtLjg4LS44Ny0xLjMyLTIuMTUtMS4zOC0zLjk3aDExLjkycy4zMiwwLC4zNS0uM2MuMDItLjEzLjQxLTIuNDUtLjM2LTUuMTNoMFpNMTcyLjM4LDY1LjY0Yy4xNy0xLjEzLjQ4LTIuMDguOTYtMi44MS43My0xLjEyLDEuODQtMS43MywzLjQxLTEuNzNzMi42LjYxLDMuMzQsMS43M2MuNDkuNzMuNywxLjcyLjc5LDIuODFoLTguNSwwWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNODguNzQsNjMuMTVjLS4zLTEuMTMtMS4wNC0yLjI3LTEuNTMtMi43OS0uNzctLjgyLTEuNTItMS40MS0yLjI3LTEuNzItLjk4LS40Mi0yLjE0LS43LTMuNDItLjctMS40OSwwLTIuODQuMjUtMy45NC43Ni0xLjEuNTEtMi4wMiwxLjIyLTIuNzQsMi4wOS0uNzMuODgtMS4yNywxLjkxLTEuNjIsMy4xLS4zNSwxLjE3LS41MiwyLjQ2LS41MiwzLjhzLjE4LDIuNjUuNTQsMy44MWMuMzYsMS4xNi45NCwyLjE4LDEuNzIsMy4wMy43OS44NSwxLjc5LDEuNTIsMywxLjk5LDEuMi40NiwyLjY1LjcsNC4zMy43LDMuNDUsMCw1LjI2LS43OCw2LjAxLTEuMTkuMTMtLjA4LjI2LS4yLjEtLjU3bC0uNzgtMi4xOGMtLjEyLS4zMy0uNDUtLjIxLS40NS0uMjEtLjg1LjMyLTIuMDYuODgtNC45Ljg4LTEuODQsMC0zLjIyLS41NS00LjA4LTEuNDEtLjg4LS44Ny0xLjMyLTIuMTUtMS4zOC0zLjk3aDExLjkycy4zMiwwLC4zNS0uM2MuMDItLjEzLjQxLTIuNDUtLjM2LTUuMTNaTTc2Ljg4LDY1LjY0Yy4xNy0xLjEzLjQ4LTIuMDguOTYtMi44MS43My0xLjEyLDEuODQtMS43MywzLjQxLTEuNzNzMi42LjYxLDMuMzQsMS43M2MuNDkuNzMuNywxLjcyLjc5LDIuODFoLTguNSwwWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNTUuODUsNjUuMDdjLS40OC0uMDQtMS4xMS0uMDUtMS44Ni0uMDUtMS4wMiwwLTIuMDEuMTMtMi45My4zOC0uOTMuMjUtMS43Ny42NC0yLjQ5LDEuMTYtLjczLjUyLTEuMzEsMS4xOC0xLjczLDEuOTctLjQyLjc5LS42NCwxLjcxLS42NCwyLjc1cy4xOCwxLjk3LjU0LDIuNzJjLjM2Ljc2Ljg4LDEuMzgsMS41NiwxLjg3LjY3LjQ4LDEuNDguODQsMi40MywxLjA1Ljk0LjIxLDIsLjMzLDMuMTYuMzMsMS4yMiwwLDIuNDQtLjExLDMuNjItLjMsMS4xNy0uMiwyLjYxLS40OSwzLS41OC40LS4wOS44NC0uMjEuODQtLjIxLjI5LS4wOC4yNy0uMzkuMjctLjM5di0xMC45MWMwLTIuMzktLjY0LTQuMTYtMS45LTUuMjYtMS4yNS0xLjEtMy4wOS0xLjY1LTUuNDgtMS42NS0uODksMC0yLjM0LjEyLTMuMi4yOSwwLDAtMi42LjUxLTMuNjcsMS4zNSwwLDAtLjIzLjE0LS4xMS40OGwuODUsMi4yN2MuMTEuMjkuMzkuMi4zOS4yLDAsMCwuMDktLjA0LjItLjEsMi4yOS0xLjI1LDUuMTktMS4yMSw1LjE5LTEuMjEsMS4yOCwwLDIuMjguMjYsMi45NS43Ny42NS41Ljk4LDEuMjUuOTgsMi44NHYuNTFjLTEuMDItLjE1LTEuOTctLjIzLTEuOTctLjIzdi0uMDJaTTUxLjEsNzMuNDVjLS40Ny0uMzctLjU0LS40Ny0uNjktLjcxLS4yMy0uMzYtLjM2LS44OC0uMzYtMS41NSwwLTEuMDQuMzUtMS44LDEuMDctMi4zMSwwLDAsMS4wMy0uODksMy40Ni0uODYsMS43MS4wMiwzLjI0LjI3LDMuMjQuMjd2NS40MnMtMS41MS4zMi0zLjIyLjQzYy0yLjQzLjE0LTMuNS0uNy0zLjQ5LS43aDBaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNTIuMDIsNTguOTJjLjA5LS4yNy0uMS0uNC0uMTgtLjQzLS4yLS4wOC0xLjIyLS4yOS0yLS4zNC0xLjUtLjA5LTIuMzMuMTYtMy4wOC40OS0uNzQuMzMtMS41Ni44Ny0yLjAyLDEuNDl2LTEuNDVjMC0uMi0uMTQtLjM2LS4zNC0uMzZoLTMuMDVjLS4yLDAtLjM0LjE2LS4zNC4zNnYxNy43OWMwLC4yLjE2LjM2LjM2LjM2aDMuMTRjLjIsMCwuMzYtLjE2LjM2LS4zNnYtOC44OGMwLTEuMTkuMTQtMi4zOC4zOS0zLjEzLjI2LS43NC42MS0xLjMzLDEuMDQtMS43NS40My0uNDIuOTMtLjcyLDEuNDctLjg4LjU1LS4xNywxLjE2LS4yMywxLjYtLjIzLjYyLDAsMS4zMS4xNiwxLjMxLjE2LjIzLjAyLjM2LS4xMS40NC0uMzMuMi0uNTQuNzktMi4xOC45LTIuNWgtLjAyWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTIyLjYyLDUwLjY4Yy0uMzgtLjEyLS43My0uMi0xLjE4LS4yOC0uNDYtLjA4LTEuMDEtLjEzLTEuNjItLjEzLTIuMTUsMC0zLjg2LjYxLTUuMDUsMS44MS0xLjE5LDEuMTktMiwzLjAyLTIuNCw1LjRsLS4xNC44MWgtMi43MXMtLjMzLS4wMi0uNC4zNWwtLjQ1LDIuNDhjLS4wMy4yMy4wNy4zOS4zOS4zOWgyLjYzbC0yLjY4LDE0LjkyYy0uMjEsMS4yLS40NSwyLjE5LS43MSwyLjk0LS4yNi43NC0uNTIsMS4yOS0uODMsMS42OS0uMy4zOS0uNi42Ny0xLjA5Ljg1LS40MS4xNC0uODguMi0xLjQxLjItLjI5LDAtLjY3LS4wNS0uOTYtLjExLS4yOC0uMDUtLjQzLS4xMi0uNjQtLjIxLDAsMC0uMzEtLjEyLS40My4xOS0uMS4yNS0uOCwyLjE4LS44OCwyLjQzLS4wOC4yMy4wNC40Mi4xOC40OC4zNS4xMy42MS4yLDEuMDkuMzIuNjcuMTYsMS4yMi4xNywxLjc1LjE3LDEuMSwwLDIuMS0uMTUsMi45My0uNDUuODQtLjMsMS41Ni0uODIsMi4yMS0xLjUzLjctLjc3LDEuMTMtMS41NywxLjU1LTIuNjcuNDItMS4wOS43Ni0yLjQzLDEuMDUtNC4wMWwyLjY4LTE1LjJoMy45M3MuMzMuMDIuNC0uMzVsLjQ1LTIuNDhjLjAzLS4yMy0uMDctLjM5LS4zOS0uMzloLTMuODFjLjAyLS4wOC4xOS0xLjQzLjYzLTIuNjkuMTktLjU0LjU0LS45OC44NC0xLjI3LjI5LS4yOS42My0uNSwxLS42Mi4zOC0uMTIuODEtLjE4LDEuMjgtLjE4LjM2LDAsLjcxLjA1Ljk4LjEuMzcuMDguNTEuMTIuNjEuMTUuMzkuMTIuNDQsMCwuNTEtLjE4bC45MS0yLjVjLjA5LS4yNy0uMTQtLjM5LS4yMi0uNDJoMFoiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTY5LjM1LDc2LjQ3YzAsLjItLjE0LjM2LS4zNC4zNmgtMy4xNmMtLjIsMC0uMzQtLjE2LS4zNC0uMzZ2LTI1LjQ1YzAtLjIuMTQtLjM2LjM0LS4zNmgzLjE2Yy4yLDAsLjM0LjE2LjM0LjM2djI1LjQ1WiIvPgogIDwvZz4KPC9zdmc+" alt="" width="44" height="44" decoding="async"></span>
-                            <h4 class="cert-title">Salesforce AI Associate</h4>
-                            <p class="cert-issuer">Salesforce</p>
-                            <p class="cert-date">Issued Oct 2023</p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+      </details>
+      <details class="folder" id="testimonials">
+        <summary>
+          <span>Feedback</span>
+          <h2>Testimonial</h2>
+        </summary>
+        <div class="contents">
+          <blockquote>
+            “What truly sets Sean apart is his insatiable thirst for knowledge
+            and his seamless integration of newfound expertise into practical
+            applications.”
+          </blockquote>
+          <strong>Essam Nessim</strong>
+          <p>Associate Partner at IBM | Former Manager at Diabsolut</p>
+          <details id="testimonial-description">
+            <summary>Full testimonial</summary>
+            <p>
+              It's been an absolute pleasure collaborating with Sean for nearly
+              two years here at Diabsolut. When he first joined as an associate
+              solutions consultant in the presales department, he dove in
+              headfirst despite having limited familiarity with the products and
+              solutions he was tasked with supporting. However, Sean quickly
+              proved his mettle by swiftly mastering the intricacies of our
+              offerings, adeptly conducting demos, engaging with clients, and
+              cultivating the confidence necessary to excel in his role.
+              <br /><br />
+              One of Sean's standout qualities is his remarkable ability to
+              distill complex concepts into easily understandable insights for
+              both internal colleagues and external stakeholders. His talent for
+              showcasing the value of our software while effortlessly navigating
+              through intricate inquiries is truly commendable and adds immense
+              value to our team.
+              <br /><br />
+              Sean has become an indispensable resource to our department, and
+              we heavily rely on his expertise to drive our initiatives forward.
+              His dedication and hard work have rightfully earned him a
+              promotion to solution consultant, demonstrating his unwavering
+              drive, impeccable skills, and admirable demeanour that are pivotal
+              to his continued success.
+              <br /><br />
+              What truly sets Sean apart is his insatiable thirst for knowledge
+              and his seamless integration of newfound expertise into practical
+              applications. He exemplifies the essence of a professional team
+              player, and I wholeheartedly endorse him for any role he pursues.
+            </p>
+          </details>
         </div>
-    </section>
-
-    <!-- ========== TESTIMONIALS ========== -->
-    <section class="section" id="testimonials">
-        <h2 class="section-title">Testimonials</h2>
-        <div class="testimonials-grid">
-            <div class="testimonial-card">
-                <div class="testimonial-quote">"</div>
-                <p id="testimonial-description" class="testimonial-text expanded">It's been an absolute pleasure collaborating with Sean for nearly two years here at Diabsolut. When he first joined as an associate solutions consultant in the presales department, he dove in headfirst despite having limited familiarity with the products and solutions he was tasked with supporting. However, Sean quickly proved his mettle by swiftly mastering the intricacies of our offerings, adeptly conducting demos, engaging with clients, and cultivating the confidence necessary to excel in his role.
-                <br><br>
-                One of Sean's standout qualities is his remarkable ability to distill complex concepts into easily understandable insights for both internal colleagues and external stakeholders. His talent for showcasing the value of our software while effortlessly navigating through intricate inquiries is truly commendable and adds immense value to our team.
-                <br><br>
-                Sean has become an indispensable resource to our department, and we heavily rely on his expertise to drive our initiatives forward. His dedication and hard work have rightfully earned him a promotion to solution consultant, demonstrating his unwavering drive, impeccable skills, and admirable demeanour that are pivotal to his continued success.
-                <br><br>
-                What truly sets Sean apart is his insatiable thirst for knowledge and his seamless integration of newfound expertise into practical applications. He exemplifies the essence of a professional team player, and I wholeheartedly endorse him for any role he pursues.</p>
-                <button type="button" class="read-more-btn" hidden aria-expanded="true" aria-controls="testimonial-description">Read More</button>
-                <div class="testimonial-author">
-                    <span class="testimonial-name">Essam Nessim</span>
-                    <span class="testimonial-title">Associate Partner at IBM | Former Manager at Diabsolut</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== LINK TREE SECTION ========== -->
-    <section class="section linktree" id="linktree">
-        <h2 class="section-title">Other Work</h2>
-        <div class="linktree-grid">
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/sean-docherty-901360239/" class="link-card" target="_blank" rel="noopener noreferrer">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                <span class="link-name">LinkedIn</span>
-            </a>
-
-            <!-- GitHub -->
-            <a href="https://github.com/DochertyDev/" class="link-card" target="_blank" rel="noopener noreferrer">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                <span class="link-name">GitHub</span>
-            </a>
-
-            <!-- Trailblazer (Salesforce) -->
-            <a href="https://www.salesforce.com/trailblazer/smdocherty" class="link-card" target="_blank" rel="noopener noreferrer">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
-                <span class="link-name">Trailblazer</span>
-            </a>
-        </div>
-    </section>
-
-    <!-- ========== CONTACT SECTION ========== -->
-    <section class="section contact" id="contact">
-        <h2 class="section-title">Let's Connect</h2>
-        <p class="contact-subtitle">I'm always excited to discuss new opportunities, collaborate on innovative projects, or simply chat about the latest in AI.</p>
-        <a href="mailto:work.spectrum532@passmail.com" class="contact-email">
-            <span>Send me an email</span>
-        </a>
-    </section>
-
-
+      </details>
     </main>
-    <footer class="site-footer"><p>Sean Docherty · Senior Consultant · Certinia, Salesforce &amp; AI</p><a href="#hero">Back to top</a></footer>
-    <script>
-        // ========== PROJECT CARD EXPAND/MINIMIZE FUNCTIONALITY ==========
-        document.querySelectorAll('.read-more-btn').forEach(button => {
-            const description = document.getElementById(button.getAttribute('aria-controls'));
-            if (!description) return;
-
-            button.addEventListener('click', function (e) {
-                e.preventDefault();
-
-                const card = this.closest('.project-card, .testimonial-card');
-                if (!card) return;
-
-                const description = card.querySelector('.project-description, .testimonial-text');
-                const title = card.querySelector('.project-title');
-
-                if (description) {
-                    const isExpanded = description.classList.toggle('expanded');
-                    this.setAttribute('aria-expanded', isExpanded);
-                    if (title) { 
-                        title.classList.toggle('expanded');
-                    }
-
-                    if (description.classList.contains('expanded')) {
-                        this.textContent = 'Show Less';
-                    } else {
-                        this.textContent = 'Read More';
-                    }
-                }
-            });
-            description.classList.remove('expanded');
-            button.setAttribute('aria-expanded', 'false');
-            button.hidden = false;
-        });
-    </script>
-</body>
+    <footer id="contact">
+      <nav id="linktree" aria-label="Contact and profiles">
+        <a href="mailto:work.spectrum532@passmail.com">Email Sean</a
+        ><a
+          href="https://www.linkedin.com/in/sean-docherty-901360239/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >LinkedIn</a
+        ><a
+          href="https://github.com/DochertyDev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub</a
+        ><a
+          href="https://www.salesforce.com/trailblazer/smdocherty"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Trailblazer</a
+        >
+      </nav>
+      <a href="#hero" aria-label="Back to top">Top</a>
+    </footer>
+  </body>
 </html>
