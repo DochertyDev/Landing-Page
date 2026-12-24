@@ -112,6 +112,7 @@ h1 {
   margin: 0;
 }
 .folder {
+  scroll-margin-top: 50px;
   background: var(--color);
   position: relative;
   border: var(--line);
@@ -232,6 +233,8 @@ blockquote {
   font-size: 16px;
 }
 .projects img {
+  border: var(--line);
+  border-radius: 18px;
   width: 100%;
   height: auto;
 }
@@ -257,15 +260,13 @@ blockquote {
   margin-bottom: 22px;
 }
 footer {
+  gap: 16px;
   padding: 42px 0 60px;
 }
 nav {
   flex-wrap: wrap;
   justify-content: start;
   gap: 20px 36px;
-}
-footer {
-  gap: 16px;
 }
 footer a {
   white-space: nowrap;
@@ -368,18 +369,11 @@ a[href^="mailto"]:after {
 .projects article {
   border: 0;
 }
-.projects img {
-  border: var(--line);
-  border-radius: 18px;
-}
 #about img {
   float: left;
   margin: 1em 1em 0.5em 0;
   border-radius: 50%;
   object-fit: cover;
-}
-.folder {
-  scroll-margin-top: 50px;
 }
 .demo button:before {
   content: "";
