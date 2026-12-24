@@ -418,7 +418,7 @@ footer nav {
   }
   .projects article:not([hidden]) {
     grid-template-columns: minmax(0, 1fr);
-    padding: 6px 0 6px;
+    padding: 6px 0;
     gap: 24px;
   }
   .projects p {
