@@ -1,0 +1,452 @@
+:root {
+  --paper: #faf8ed;
+  --ink: #201e19;
+  --yellow: #ffda52;
+  --blue: #adceff;
+  --coral: #ff9a79;
+  --green: #b9dfaf;
+  --line: 1px solid var(--ink);
+  --pad: clamp(20px, 4vw, 58px);
+  --mono: "Courier New", monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  width: min(88%, 1268px);
+  font:
+    18px/1.45 Arial,
+    sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+button,
+select,
+a,
+summary {
+  font: inherit;
+  font-weight: bold;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+a {
+  text-underline-offset: 5px;
+}
+:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 2px;
+  z-index: 2;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  background: var(--paper);
+}
+.skip:focus {
+  top: 10px;
+}
+header,
+footer,
+nav,
+.demo > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+a[href^="http"]:after,
+a[href^="mailto"]:after {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.3em;
+  background: center/contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath stroke='%23201e19' stroke-width='2' fill='none' d='M2 14 14 2M3 2h11v11'/%3E%3C/svg%3E");
+}
+.demo button:before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 0.8em;
+  border-inline: 3px solid currentColor;
+  margin-right: 8px;
+}
+.demo button[aria-label^="Resume"]:before {
+  width: 0;
+  height: 0;
+  border: 0.4em solid transparent;
+  border-left: 0.65em solid currentColor;
+}
+.jump {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-110%);
+  padding: 20px;
+  background: var(--paper);
+  z-index: 3;
+}
+.jump:focus-within {
+  transform: none;
+}
+header {
+  padding: 30px 0;
+}
+header a[href^="mailto"] {
+  font: 16px var(--mono);
+}
+.mark,
+h1,
+h2,
+h3,
+blockquote {
+  font-weight: bold;
+  line-height: 1;
+  letter-spacing: -0.065em;
+  margin: 0;
+}
+.mark {
+  font-size: 38px;
+  text-decoration: none;
+}
+.mark span {
+  color: #a03520;
+}
+h1 {
+  font-size: min(12.7vw, 183px);
+  letter-spacing: -0.08em;
+  margin: 0.12em 0 0.25em -0.045em;
+}
+.intro {
+  display: grid;
+  grid-template-columns: auto 1fr 44%;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: clamp(84px, 8vw, 120px);
+}
+.intro img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.intro span {
+  display: block;
+  margin-top: 3px;
+  font: 15px/1.4 var(--mono);
+}
+.intro p {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 29px);
+  letter-spacing: -0.035em;
+  line-height: 1.17;
+}
+#experience {
+  --color: var(--yellow);
+  --tab: 4%;
+}
+#projects {
+  --color: var(--blue);
+  --tab: 29%;
+}
+#expertise {
+  --color: var(--coral);
+  --tab: 54%;
+}
+#testimonials {
+  --color: var(--green);
+  --tab: 78%;
+  padding-bottom: 0;
+}
+.folder {
+  position: relative;
+  border-radius: 20px;
+  background: var(--color);
+  padding: 0 var(--pad) 76px;
+  box-shadow:
+    0 -4px 14px #201e1912,
+    0 6px 12px #201e1910;
+  scroll-margin-top: 54px;
+}
+.folder + .folder {
+  margin-top: -30px;
+}
+.folder > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: clamp(100px, 8.55vw, 124px);
+  list-style: none;
+}
+.folder > summary::-webkit-details-marker {
+  display: none;
+}
+.folder > summary span {
+  position: absolute;
+  left: var(--tab);
+  bottom: calc(100% - 1px);
+  min-width: 14%;
+  padding: 12px 16px 5px;
+  text-align: center;
+  font: bold 16px/1.4 var(--mono);
+  background: var(--color);
+  border-radius: 17px 17px 0 0;
+}
+.folder > summary:after {
+  content: "+" / "";
+  font: 400 40px Arial;
+}
+.folder[open] > summary:after {
+  content: "−" / "";
+}
+h2 {
+  font-size: clamp(40px, 4.75vw, 69px);
+}
+.contents {
+  padding-bottom: var(--pad);
+}
+article {
+  padding: 24px 0;
+  border-top: var(--line);
+}
+h3 {
+  font-size: clamp(32px, 3.2vw, 46px);
+}
+li,
+.contents p {
+  max-width: 72ch;
+}
+li + li {
+  margin-top: 8px;
+}
+.contents summary {
+  padding: 12px 0;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+button,
+select {
+  padding: 10px 18px;
+  min-height: 44px;
+  max-width: 100%;
+  border: var(--line);
+  border-radius: 9px;
+  background: transparent;
+  font: 16px var(--mono);
+}
+.choices select {
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+  width: 175px;
+  text-overflow: ellipsis;
+}
+[aria-pressed="true"],
+select:has(option:checked:not([value=""])),
+.choices button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.projects article {
+  border: none;
+  padding: 50px 0 16px;
+}
+.projects article:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pad);
+  align-items: center;
+}
+.projects a {
+  display: inline-block;
+  padding: 10px 0;
+  margin-right: 18px;
+  font-weight: 400;
+}
+.projects p {
+  font-size: clamp(17px, 1.52vw, 22px);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.projects details {
+  font-size: 14px;
+}
+.projects details:not([open]) {
+  display: inline-block;
+}
+.projects details summary {
+  font-weight: 400;
+}
+.projects img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.demo {
+  position: relative;
+  border: var(--line);
+  box-shadow: 4px 5px var(--ink);
+  background: var(--paper);
+  border-radius: 5px;
+  padding: 22px 28px 8px;
+  font: 15px/1.4 var(--mono);
+}
+.demo:before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 37%;
+  width: 26%;
+  height: 26px;
+  background: var(--yellow);
+  opacity: 0.9;
+  transform: rotate(-4deg);
+}
+.demo pre {
+  border-block: 1px dashed currentColor;
+  white-space: pre-wrap;
+  margin: 14px 0 0;
+  padding: 24px 0;
+  min-height: calc(4.5em + 50px);
+  font: 18px/1.5 var(--mono);
+}
+.demo button {
+  border: 0;
+  padding: 6px;
+  font: inherit;
+}
+.demo button:hover {
+  text-decoration: underline;
+}
+blockquote {
+  font-size: clamp(24px, 3vw, 45px);
+  margin-bottom: 22px;
+  line-height: 1.2;
+}
+footer {
+  padding: 50px 0 60px;
+  gap: 32px;
+}
+nav {
+  flex-wrap: wrap;
+  gap: 14px 32px;
+}
+footer a {
+  font-weight: 400;
+  white-space: nowrap;
+  padding: 10px 0;
+}
+footer nav {
+  flex: 1;
+}
+@media (max-width: 760px) {
+  body {
+    font-size: 16px;
+    width: 92%;
+  }
+  header {
+    padding: 14px 0;
+  }
+  .mark {
+    font-size: 30px;
+  }
+  header a[href^="mailto"] {
+    font-size: 14px;
+  }
+  h1 {
+    font-size: 20.4vw;
+    line-height: 0.9;
+    margin: 10px 0 18px -0.045em;
+  }
+  .intro {
+    grid-template-columns: auto 1fr;
+    gap: 15px 12px;
+    margin-bottom: 54px;
+  }
+  .intro img {
+    width: 46px;
+    height: 46px;
+  }
+  .intro span {
+    font-size: 13px;
+  }
+  .intro p {
+    grid-column: 1/-1;
+    font-size: 19px;
+  }
+  .folder {
+    border-radius: 14px;
+    padding-bottom: 48px;
+  }
+  .folder + .folder {
+    margin-top: -18px;
+  }
+  .folder > summary {
+    min-height: 64px;
+  }
+  .folder > summary span {
+    min-width: 19%;
+    font-size: 12px;
+    padding: 8px 6px 4px;
+    border-radius: 11px 11px 0 0;
+  }
+  .folder > summary:after {
+    font-size: 28px;
+  }
+  h2 {
+    font-size: 8.2vw;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .choices button {
+    padding: 8px 4px;
+    font-size: 14px;
+  }
+  .choices select {
+    grid-column: 1/-1;
+    padding: 6px 0;
+    width: 146px;
+  }
+  .projects article:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 6px 0;
+    gap: 24px;
+  }
+  .projects p {
+    margin: 12px 0;
+  }
+  .projects a {
+    margin-right: 10px;
+  }
+  .demo {
+    padding: 16px 16px 4px;
+    font-size: 13px;
+  }
+  .demo pre {
+    font-size: 14px;
+    padding: 16px 0;
+    min-height: calc(4.5em + 34px);
+  }
+  .demo:before {
+    height: 20px;
+    top: -9px;
+  }
+  footer {
+    align-items: start;
+    padding: 16px 0;
+    gap: 12px;
+  }
+  footer nav {
+    justify-content: start;
+    gap: 0 16px;
+  }
+}
