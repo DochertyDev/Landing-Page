@@ -132,17 +132,6 @@ function setupExperience() {
     button.prepend(role.querySelector("img"));
     button.onclick = () => showRole(index);
     rail.append(button);
-
-    const list = role.querySelector("ul");
-    const responsibilities = document.createElement("div");
-    list.before(responsibilities);
-    responsibilities.append(list);
-    if (list.children.length > 2) {
-      const more = document.createElement("details");
-      more.innerHTML = "<summary>More responsibilities</summary><ul></ul>";
-      more.lastElementChild.append(...Array.from(list.children).slice(2));
-      list.after(more);
-    }
     return button;
   });
 
