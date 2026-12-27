@@ -5,92 +5,87 @@ const choices = document.createElement("div");
 choices.className = "choices";
 choices.setAttribute("role", "group");
 choices.setAttribute("aria-label", "Select project");
-const more = document.createElement("select");
-more.setAttribute("aria-label", "More projects");
-more.add(new Option("More projects", ""));
-const buttons = entries.slice(0, 4).map((entry) => {
+const picker = document.createElement("select");
+picker.setAttribute("aria-label", "Select project");
+const buttons = entries.map((entry, i) => {
+  picker.add(new Option(entry.querySelector("h3").textContent, i));
   const button = document.createElement("button");
   button.textContent = entry.dataset.label;
   button.onclick = () => select(entry);
   choices.append(button);
   return button;
 });
-entries
-  .slice(4)
-  .forEach((entry, i) =>
-    more.add(new Option(entry.querySelector("h3").textContent, i + 4)),
-  );
-if (more.options.length > 1) choices.append(more);
-more.onchange = () => select(entries[Number(more.value)]);
+picker.onchange = () => select(entries[picker.selectedIndex]);
+choices.append(picker);
 list.before(choices);
 
 const demo = document.createElement("div");
 demo.className = "demo";
-demo.innerHTML =
-  '<span></span><pre aria-live="off"></pre><div><span></span><button></button></div>';
+demo.innerHTML = '<canvas role="img"></canvas><div><span></span><button></button></div>';
+const canvas = demo.querySelector("canvas");
 const pause = demo.querySelector("button");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const renderers = window.projectDemos?.(canvas);
 let stopped = reduced.matches;
 let visible = false;
-let timer, render, frame;
-function sync() {
-  clearInterval(timer);
-  pause.textContent = stopped ? "Resume" : "Pause";
-  pause.setAttribute("aria-label", stopped ? "Resume demo" : "Pause demo");
-  if (render && visible && !stopped && folder.open && !document.hidden) {
-    timer = setInterval(() => {
-      frame = !frame;
-      render(frame);
-    }, 2500);
+let render, request, previous;
+let elapsed = 0;
+
+function play(now) {
+  if (!previous || now - previous >= 25) {
+    if (previous) elapsed += Math.min(now - previous, 100);
+    previous = now;
+    render((elapsed % 8000) / 8000);
   }
+  request = requestAnimationFrame(play);
 }
-pause.onclick = () => {
-  stopped = !stopped;
-  sync();
-};
+function sync() {
+  cancelAnimationFrame(request);
+  previous = null;
+  pause.textContent = stopped ? "Resume" : "Pause";
+  pause.setAttribute("aria-label", pause.textContent + " animation");
+  if (render && visible && !stopped && folder.open && !document.hidden)
+    request = requestAnimationFrame(play);
+}
+function paint() {
+  if (!render || !canvas.clientWidth) return;
+  canvas.width = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2));
+  canvas.height = Math.round(canvas.width * 460 / 720);
+  render((elapsed % 8000) / 8000);
+}
+pause.onclick = () => { stopped = !stopped; sync(); };
 reduced.onchange = () => {
   stopped = reduced.matches;
+  if (stopped) { elapsed = 3600; paint(); }
   sync();
 };
 document.addEventListener("visibilitychange", sync);
 folder.addEventListener("toggle", sync);
-const observer = new IntersectionObserver(
-  ([entry]) => {
-    visible = entry.intersectionRatio >= 0.1;
-    sync();
-  },
-  { threshold: 0.1 },
-);
+const observer = new IntersectionObserver((changes) => {
+  visible = changes[changes.length - 1].intersectionRatio >= 0.1;
+  sync();
+}, { threshold: 0.1 });
+new ResizeObserver(paint).observe(canvas);
 
 function select(entry) {
-  const index = entries.indexOf(entry);
-  buttons.forEach((button, i) =>
-    button.setAttribute("aria-pressed", i === index),
-  );
-  more.value = index < 4 ? "" : String(index);
-  entries.forEach((item) => (item.hidden = item !== entry));
+  picker.selectedIndex = entries.indexOf(entry);
+  entries.forEach((item, i) => {
+    buttons[i].setAttribute("aria-pressed", item === entry);
+    item.hidden = item !== entry;
+  });
   observer.disconnect();
   visible = false;
   demo.remove();
-  const key = entry.dataset.demo;
-  const renderer = window.projectDemos?.[key];
-  render = null;
-  if (renderer) {
-    entry.querySelector("img").hidden = true;
+  render = renderers?.[entry.dataset.demo];
+  const preview = entry.querySelector(".preview");
+  preview.hidden = !!render;
+  if (render) {
+    canvas.setAttribute("aria-label", preview.getAttribute("aria-label"));
+    demo.querySelector("span").textContent = entry.dataset.caption;
     entry.append(demo);
-    demo.firstChild.textContent = {
-      redact: "Sample document",
-      time: "Browser clock",
-      commands: "Sample command",
-      scanner: "Simulated scan",
-    }[key];
-    render = renderer(
-      demo.querySelector("pre"),
-      demo.querySelector(":scope > div span"),
-    );
-    frame = true;
-    render(frame);
-    observer.observe(demo);
+    elapsed = stopped ? 3600 : 0;
+    paint();
+    observer.observe(canvas);
   }
   sync();
 }
