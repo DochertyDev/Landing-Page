@@ -30,6 +30,7 @@ let stopped = reduced.matches;
 let visible = false;
 let render, request, previous;
 let elapsed = 0;
+let posterTime;
 
 function play(now) {
   if (!previous || now - previous >= 25) {
@@ -56,7 +57,7 @@ function paint() {
 pause.onclick = () => { stopped = !stopped; sync(); };
 reduced.onchange = () => {
   stopped = reduced.matches;
-  if (stopped) { elapsed = 3600; paint(); }
+  if (stopped) { elapsed = posterTime; paint(); }
   sync();
 };
 document.addEventListener("visibilitychange", sync);
@@ -80,10 +81,11 @@ function select(entry) {
   const preview = entry.querySelector(".preview");
   preview.hidden = !!render;
   if (render) {
-    canvas.setAttribute("aria-label", preview.getAttribute("aria-label"));
+    canvas.setAttribute("aria-label", preview.querySelector("img").alt);
     demo.querySelector("span").textContent = entry.dataset.caption;
     entry.append(demo);
-    elapsed = stopped ? 3600 : 0;
+    posterTime = entry.dataset.demo === "vault" ? 2400 : 3600;
+    elapsed = stopped ? posterTime : 0;
     paint();
     observer.observe(canvas);
   }
