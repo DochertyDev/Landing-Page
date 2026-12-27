@@ -8,7 +8,7 @@ choices.setAttribute("aria-label", "Select project");
 const picker = document.createElement("select");
 picker.setAttribute("aria-label", "Select project");
 const buttons = entries.map((entry, i) => {
-  picker.add(new Option(entry.querySelector("h3").textContent, i));
+  picker.add(new Option(entry.dataset.label, i));
   const button = document.createElement("button");
   button.textContent = entry.dataset.label;
   button.onclick = () => select(entry);
@@ -21,22 +21,28 @@ list.before(choices);
 
 const demo = document.createElement("div");
 demo.className = "demo";
-demo.innerHTML = '<canvas role="img"></canvas><div><span></span><button></button></div>';
+demo.innerHTML =
+  '<canvas width="720" height="460" role="img"></canvas><div><span></span><button></button></div>';
 const canvas = demo.querySelector("canvas");
 const pause = demo.querySelector("button");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const renderers = window.projectDemos?.(canvas);
+const supportsMotion =
+  typeof IntersectionObserver === "function" &&
+  typeof ResizeObserver === "function" &&
+  typeof Path2D === "function";
+const renderers = supportsMotion ? window.projectDemos?.(canvas) : null;
+const duration = 8000;
 let stopped = reduced.matches;
 let visible = false;
 let render, request, previous;
 let elapsed = 0;
-let posterTime;
+let posterTime = 0;
 
 function play(now) {
   if (!previous || now - previous >= 25) {
     if (previous) elapsed += Math.min(now - previous, 100);
     previous = now;
-    render((elapsed % 8000) / 8000);
+    render((elapsed % duration) / duration);
   }
   request = requestAnimationFrame(play);
 }
@@ -50,23 +56,37 @@ function sync() {
 }
 function paint() {
   if (!render || !canvas.clientWidth) return;
-  canvas.width = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2));
-  canvas.height = Math.round(canvas.width * 460 / 720);
-  render((elapsed % 8000) / 8000);
+  const width = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2));
+  if (canvas.width !== width) {
+    canvas.width = width;
+    canvas.height = Math.round((width * 460) / 720);
+  }
+  render((elapsed % duration) / duration);
 }
-pause.onclick = () => { stopped = !stopped; sync(); };
+pause.onclick = () => {
+  stopped = !stopped;
+  sync();
+};
 reduced.onchange = () => {
   stopped = reduced.matches;
-  if (stopped) { elapsed = posterTime; paint(); }
+  if (stopped) {
+    elapsed = posterTime;
+    paint();
+  }
   sync();
 };
 document.addEventListener("visibilitychange", sync);
 folder.addEventListener("toggle", sync);
-const observer = new IntersectionObserver((changes) => {
-  visible = changes[changes.length - 1].intersectionRatio >= 0.1;
-  sync();
-}, { threshold: 0.1 });
-new ResizeObserver(paint).observe(canvas);
+const observer =
+  renderers &&
+  new IntersectionObserver(
+    (changes) => {
+      visible = changes[changes.length - 1].intersectionRatio >= 0.1;
+      sync();
+    },
+    { threshold: 0.1 },
+  );
+if (renderers) new ResizeObserver(paint).observe(canvas);
 
 function select(entry) {
   picker.selectedIndex = entries.indexOf(entry);
@@ -74,7 +94,7 @@ function select(entry) {
     buttons[i].setAttribute("aria-pressed", item === entry);
     item.hidden = item !== entry;
   });
-  observer.disconnect();
+  observer?.disconnect();
   visible = false;
   demo.remove();
   render = renderers?.[entry.dataset.demo];
@@ -84,7 +104,7 @@ function select(entry) {
     canvas.setAttribute("aria-label", preview.querySelector("img").alt);
     demo.querySelector("span").textContent = entry.dataset.caption;
     entry.append(demo);
-    posterTime = entry.dataset.demo === "vault" ? 2400 : 3600;
+    posterTime = Number(entry.dataset.posterMs || 3600);
     elapsed = stopped ? posterTime : 0;
     paint();
     observer.observe(canvas);

@@ -1,6 +1,12 @@
 # Project visual sources
 
-All nine project illustrations use the portfolio folder colors and system fonts. They are conceptual diagrams.
+The five `flow-*.webp` posters are static frames from the original canvas illustrations in `demos.js`. They use synthetic examples. The scanner pattern encodes the plain text A-024. The Redact Flow placeholder is schematic.
+
+To refresh a poster, render the corresponding function at the article’s poster time on a 720 × 460 canvas, then save a WebP at quality 82. Use the same alt text for the poster and animation.
+
+## Earlier illustrations
+
+The nine earlier illustrations are historical assets and are no longer displayed.
 
 The six standalone editable illustrations replace the former screenshot thumbnails:
 

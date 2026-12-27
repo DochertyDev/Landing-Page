@@ -335,7 +335,8 @@ window.projectDemos = function (canvas) {
         const brace = (u) => [
           360 +
             side *
-              (174 - 44 * Math.pow(2*u-1, 10) +
+              (174 -
+                44 * Math.pow(2 * u - 1, 10) +
                 35 * Math.exp(-Math.pow((u - 0.5) / 0.065, 2)) +
                 j * 4),
           120 + 198 * u,

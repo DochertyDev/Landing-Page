@@ -16,6 +16,8 @@ Open `index.html` or run `python3 -m http.server 3000` from the repository and v
 
 ## Update the projects
 
-Each article in `.projects` in `index.html` contains the project copy, links and static illustration. Reorder whole articles to change the featured projects. The first four use their short `data-label` names in the selector. The rest appear under More projects. Keep existing description IDs stable for shared links.
+Each article in `.projects` in `index.html` supplies its own copy, repository link and static preview. Reorder whole articles to change the lineup. Keep the description IDs stable for shared links. Both the desktop buttons and the compact picker use `data-label`. Keep it short enough for a narrow screen.
 
-An optional `data-demo` key connects an article to a renderer in `demos.js`. Leave it out for a static illustration. `portfolio.js` handles selection, visibility and motion preferences. Without JavaScript, all nine projects are available in the folder.
+For motion, register a drawing function in `demos.js` and put its key in `data-demo`. The function receives an eight-second loop as a fraction from 0 to 1. Use `data-caption` for the short caption. The preview image’s alt text also describes the canvas. Keep the preview meaningful when motion is unavailable. See [visual sources](images/projects/SOURCES.md).
+
+`portfolio.js` shares one canvas across the projects. Reduced motion starts on the poster frame (3,600 ms by default, overridden by `data-poster-ms`). Without a matching renderer the static preview remains visible. Without JavaScript the folder shows all projects.
