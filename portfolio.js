@@ -108,3 +108,75 @@ function followLink() {
 if (entries.length) select(entries[0]);
 window.addEventListener("hashchange", followLink);
 followLink();
+
+// Keep the full, newest-first résumé readable without JavaScript.
+function setupExperience() {
+  const experience = document.querySelector("#experience");
+  const controls = experience.querySelector(".career-controls");
+  const rail = controls.querySelector(".rail");
+  const earlier = controls.querySelector(".earlier");
+  const later = controls.querySelector(".later");
+  const status = controls.querySelector(".career-nav span");
+  const roles = Array.from(experience.querySelectorAll("article[data-short]")).reverse();
+  let current = roles.length - 1;
+
+  const milestones = roles.map((role, index) => {
+    const title = role.querySelector("h3").textContent;
+    const company = role.querySelector("strong").textContent;
+    const dates = role.querySelector(".dates").textContent;
+    const year = dates.match(/\d{4}/)[0];
+    const button = document.createElement("button");
+    button.setAttribute("aria-label", `${title}, ${company}, ${dates}`);
+    button.innerHTML = `<span>${dates}</span><b>${title}</b>
+      <small>${year}<b>${role.dataset.short}</b></small>`;
+    button.prepend(role.querySelector("img"));
+    button.onclick = () => showRole(index);
+    rail.append(button);
+
+    const list = role.querySelector("ul");
+    const responsibilities = document.createElement("div");
+    list.before(responsibilities);
+    responsibilities.append(list);
+    if (list.children.length > 2) {
+      const more = document.createElement("details");
+      more.innerHTML = "<summary>More responsibilities</summary><ul></ul>";
+      more.lastElementChild.append(...Array.from(list.children).slice(2));
+      list.after(more);
+    }
+    return button;
+  });
+
+  function showRole(index) {
+    if (index < 0 || index >= roles.length) return;
+    current = index;
+    roles.forEach((role, i) => {
+      role.hidden = i !== current;
+      milestones[i].setAttribute("aria-pressed", i === current);
+    });
+    earlier.setAttribute("aria-disabled", current === 0);
+    later.setAttribute("aria-disabled", current === roles.length - 1);
+    status.textContent = `${current + 1} / ${roles.length}`;
+    const announcement = document.createElement("span");
+    announcement.className = "role-announcement";
+    announcement.textContent = roles[current].querySelector("h3").textContent;
+    status.append(announcement);
+  }
+
+  earlier.onclick = () => showRole(current - 1);
+  later.onclick = () => showRole(current + 1);
+  controls.onkeydown = (event) => {
+    const target = {
+      ArrowLeft: current - 1,
+      ArrowRight: current + 1,
+      Home: 0,
+      End: roles.length - 1,
+    }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    showRole(target);
+    milestones[current].focus();
+  };
+  showRole(current);
+  controls.hidden = false;
+}
+setupExperience();
