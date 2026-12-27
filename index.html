@@ -272,223 +272,81 @@
         </summary>
         <div class="contents">
           <div class="projects">
-            <article data-label="RedactFlow" data-demo="redact">
+            <article
+              data-label="Knowledge Inbox"
+              data-demo="inbox"
+              data-caption="Links, notes &amp; images"
+            >
               <div>
-                <h3>RedactFlow</h3>
-                <p>
-                  Hide sensitive details before sharing a document with AI.
-                  Restore them locally afterward.
-                </p>
+                <h3>Knowledge Inbox PWA</h3>
+                <p>Keep links, notes and images together in a searchable library.</p>
                 <a
-                  href="https://github.com/DochertyDev/Redact-Flow"
+                  href="https://github.com/DochertyDev/knowledge-inbox-pwa"
                   target="_blank"
                   rel="noopener noreferrer"
                   >View on GitHub</a
                 >
-
-                <details id="project-description-3">
+                <details id="project-description-10">
                   <summary>Project details</summary>
-                  Oct 2025
                   <p>
-                    Designed a local web app using Microsoft Presidio to
-                    tokenize and anonymize sensitive documents for secure LLM
-                    processing. Enables offline restoration of original data via
-                    token mapping, ensuring privacy without cloud exposure.
+                    Save a capture, add a note and reopen the illustrated card in the
+                    reader.
                   </p>
                 </details>
               </div>
-              <img
-                src="images/projects/redactflow.svg"
-                alt="Concept illustration of local document anonymization, token mapping, and restoration"
-                loading="lazy"
-                decoding="async"
-                width="960"
-                height="480"
-              />
+              <figure class="preview">
+                <img
+                  src="images/projects/flow-inbox.webp"
+                  alt="Links, notes and images converge on an open book."
+                  loading="lazy"
+                  width="720"
+                  height="460"
+                />
+              </figure>
             </article>
-            <article data-label="Time MCP" data-demo="time">
-              <div>
-                <h3>Time MCP</h3>
-                <p>
-                  Give an AI assistant timezone-aware context for scheduling and
-                  logging.
-                </p>
-                <a
-                  href="https://github.com/DochertyDev/time-mcp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >View on GitHub</a
-                >
-
-                <details id="project-description-1">
-                  <summary>Project details</summary>
-                  Nov 2025
-                  <p>
-                    Developed a lightweight MCP server to provide system time
-                    access for LLM applications like Claude and Gemini CLI.
-                    Real-time and timezone-aware data enables contextually
-                    accurate outputs for scheduling, logging, and automation.
-                    Supports integration of time-based features across diverse
-                    use cases.
-                  </p>
-                </details>
-              </div>
-              <img
-                src="images/projects/time-mcp.svg"
-                alt="Concept illustration of AI tools connecting through a time server to timezone-aware context"
-                loading="lazy"
-                decoding="async"
-                width="960"
-                height="480"
-              />
-            </article>
-            <article data-label="Gemini CLI" data-demo="commands">
-              <div>
-                <h3>Gemini CLI Custom Commands</h3>
-                <p>
-                  Turn repeated development tasks into custom slash commands.
-                </p>
-                <a
-                  href="https://github.com/DochertyDev/Gemini-CLI-Custom-Commands"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >View on GitHub</a
-                >
-
-                <details id="project-description-2">
-                  <summary>Project details</summary>
-                  Oct 2025
-                  <p>
-                    Created a collection of custom slash commands to extend the
-                    functionality of Gemini CLI, designed to streamline common
-                    development workflows. The command categories include build,
-                    design, documentation, fix, and visualization.
-                  </p>
-                </details>
-              </div>
-              <img
-                src="images/projects/gemini-commands.svg"
-                alt="Concept illustration of slash commands organized into reusable development workflows"
-                loading="lazy"
-                decoding="async"
-                width="960"
-                height="480"
-              />
-            </article>
-            <article data-label="Salesforce" data-demo="scanner">
+            <article
+              data-label="Salesforce Scanner"
+              data-demo="scanner"
+              data-caption="Asset lookup"
+            >
               <div>
                 <h3>Salesforce Barcode Scanner</h3>
-                <p>
-                  Scan Salesforce assets for bulk updates and maintenance
-                  logging.
-                </p>
+                <p>A setup guide for scanning asset labels with Salesforce Mobile.</p>
                 <a
                   href="https://github.com/DochertyDev/Salesforce-Barcode-Scanner"
                   target="_blank"
                   rel="noopener noreferrer"
                   >View on GitHub</a
                 >
-
                 <details id="project-description-6">
                   <summary>Project details</summary>
-                  Aug-Sep 2025
                   <p>
-                    Implemented QR code generation and mobile barcode scanning
-                    for Salesforce Assets, enabling bulk updates via Screen
-                    Flows. Streamlined onsite data capture and maintenance
-                    logging, with scalable functionality for metadata-driven
-                    automation across diverse use cases.
+                    A QR code holds the record ID. A Screen Flow finds the matching asset
+                    and can update its status after the user confirms an action. Requires
+                    a configured Salesforce org.
                   </p>
                 </details>
               </div>
-              <img
-                src="images/projects/salesforce-scanner.svg"
-                alt="Concept illustration of asset QR generation, mobile scanning, and Salesforce record updates"
-                loading="lazy"
-                decoding="async"
-                width="960"
-                height="480"
-              />
+              <figure class="preview">
+                <img
+                  src="images/projects/flow-scanner.webp"
+                  alt="A simulated scan reads a QR code and matches asset A-024."
+                  loading="lazy"
+                  width="720"
+                  height="460"
+                />
+              </figure>
             </article>
-            <article data-label="Double Spend">
-              <div>
-                <h3>Double Spend Problem Simulator</h3>
-                <p>
-                  Explore how deposits and loans change as you adjust the
-                  reserve ratio.
-                </p>
-                <a
-                  href="https://github.com/DochertyDev/Double-Spend-Problem-Simulator"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >View on GitHub</a
-                >
-
-                <details id="project-description-4">
-                  <summary>Project details</summary>
-                  Sep 2025
-                  <p>
-                    Developed an interactive web app to simulate money creation
-                    in fractional-reserve banking. Users can adjust parameters
-                    like reserve ratio and deposit amount to observe how loans
-                    and deposits evolve across cycles. Features include animated
-                    flow diagrams, detailed tables, and dynamic graphs to
-                    visualize system-wide effects. Built with D3.js and Chart.js
-                    for responsive, data-driven visualizations.
-                  </p>
-                </details>
-              </div>
-              <img
-                src="images/projects/banking-simulator.svg"
-                alt="Concept illustration of deposits and lending cycles in fractional-reserve banking"
-                loading="lazy"
-                decoding="async"
-                width="960"
-                height="480"
-              />
-            </article>
-            <article data-label="Passwords">
-              <div>
-                <h3>Password Generator</h3>
-                <p>
-                  Generate memorable passwords with customizable words, numbers
-                  and symbols.
-                </p>
-                <a
-                  href="https://github.com/DochertyDev/Password-Generator"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >View on GitHub</a
-                >
-
-                <details id="project-description-5">
-                  <summary>Project details</summary>
-                  Sep 2025
-                  <p>
-                    Built a retro-styled web app for generating secure,
-                    memorable passwords using customizable word-number-symbol
-                    combinations. Leverages cryptographically secure randomness
-                    and real-time strength indicators. Designed with a
-                    responsive, terminal-inspired UI and smooth animations for
-                    an engaging, mobile-friendly experience.
-                  </p>
-                </details>
-              </div>
-              <img
-                src="images/projects/password-generator.svg"
-                alt="Concept illustration of words, numbers, and symbols combining into an example password"
-                loading="lazy"
-                decoding="async"
-                width="960"
-                height="480"
-              />
-            </article>
-            <article data-label="PromptVault">
+            <article
+              data-label="PromptVault"
+              data-demo="vault"
+              data-poster-ms="2400"
+              data-caption="Template substitution"
+            >
               <div>
                 <h3>PromptVault</h3>
                 <p>
-                  Organize prompts, reusable templates and workflows in your
-                  browser.
+                  Save a prompt once, fill in the changing parts and copy it for reuse.
                 </p>
                 <a
                   href="https://github.com/DochertyDev/PromptVault"
@@ -496,104 +354,91 @@
                   rel="noopener noreferrer"
                   >View on GitHub</a
                 >
-                <a
-                  class="project-demo"
-                  href="https://dochertydev.github.io/PromptVault/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Open PromptVault demo</a
-                >
                 <details id="project-description-7">
                   <summary>Project details</summary>
                   <p>
-                    A browser-based workspace for organizing AI prompts with
-                    categories, tags, variable templates, and reusable
-                    multi-step workflows. Prompts stay in local browser storage,
-                    with import and export for portability.
+                    The example template takes a topic. Copying substitutes the topic into
+                    the prompt without sending it to a model.
                   </p>
                 </details>
               </div>
-              <img
-                src="images/projects/promptvault.svg"
-                alt="Illustration of PromptVault prompt selection, template variables, and an ordered drafting workflow"
-                loading="lazy"
-                decoding="async"
-                width="960"
-                height="480"
-              />
+              <figure class="preview">
+                <img
+                  src="images/projects/flow-vault.webp"
+                  alt="The topic variable in an example prompt becomes “tides” or “orbits” before copying."
+                  loading="lazy"
+                  width="720"
+                  height="460"
+                />
+              </figure>
             </article>
-            <article data-label="TravelRanker">
+            <article
+              data-label="Money Creation"
+              data-demo="bank"
+              data-caption="10% held · 90% lent"
+            >
               <div>
-                <h3>TravelRanker</h3>
-                <p>
-                  Rank destinations, match trips by distance and season, and
-                  record travel history.
-                </p>
+                <h3>Money Creation Simulator</h3>
+                <p>Follow a deposit through a simplified fractional-reserve model.</p>
                 <a
-                  href="https://github.com/DochertyDev/TravelRanker"
+                  href="https://github.com/DochertyDev/Double-Spend-Problem-Simulator"
                   target="_blank"
                   rel="noopener noreferrer"
                   >View on GitHub</a
                 >
-                <a
-                  class="project-demo"
-                  href="https://dochertydev.github.io/TravelRanker/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Open TravelRanker demo</a
-                >
-                <details id="project-description-8">
+                <details id="project-description-4">
                   <summary>Project details</summary>
                   <p>
-                    A client-side travel planner for ranking destinations in a
-                    tier list, matching trips by distance and season, and
-                    recording travel history. Rankings and trip records are
-                    saved in the browser.
+                    Each bank holds 10% in this example. The model assumes the entire loan
+                    becomes the next deposit.
                   </p>
                 </details>
               </div>
-              <img
-                src="images/projects/travelranker.svg"
-                alt="Illustration of TravelRanker destination tiers with example mountains, coast, and city rankings"
-                loading="lazy"
-                decoding="async"
-                width="960"
-                height="480"
-              />
+              <figure class="preview">
+                <img
+                  src="images/projects/flow-bank.webp"
+                  alt="A $1,000 deposit splits into $100 reserves and a $900 loan."
+                  loading="lazy"
+                  width="720"
+                  height="460"
+                />
+              </figure>
             </article>
-            <article data-label="CRM Analytics">
+            <article
+              data-label="Redact Flow"
+              data-demo="redact"
+              data-caption="Synthetic example"
+            >
               <div>
-                <h3>Salesforce CRM Analytics</h3>
+                <h3>Redact Flow</h3>
                 <p>
-                  Explore Salesforce recipes and dashboards for sales data and
-                  NHL statistics.
+                  In development. Review suggested redactions and replace sensitive text
+                  with reversible placeholders.
                 </p>
                 <a
-                  href="https://github.com/DochertyDev/Salesforce-CRM-Analytics"
+                  href="https://github.com/DochertyDev/Redact-Flow"
                   target="_blank"
                   rel="noopener noreferrer"
                   >View on GitHub</a
                 >
-
-                <details id="project-description-9">
+                <details id="project-description-3">
                   <summary>Project details</summary>
                   <p>
-                    A collection of CRM Analytics recipes and dashboard
-                    definitions covering opportunity teams, sales data
-                    preparation, and NHL statistics. Includes import
-                    instructions; running the dashboards requires a Salesforce
-                    CRM Analytics environment.
+                    Restoring text requires the matching export map and intact
+                    placeholders. Detection can miss identifying details. Use synthetic
+                    examples while safeguards are under review.
                   </p>
                 </details>
               </div>
-              <img
-                src="images/projects/salesforce-crm-analytics.svg"
-                alt="Illustration of CRM Analytics datasets flowing through recipes into a dashboard chart"
-                loading="lazy"
-                decoding="async"
-                width="960"
-                height="480"
-              />
+              <figure class="preview">
+                <img
+                  src="images/projects/flow-redact.webp"
+                  alt="A fictional name maps to a placeholder and back using the matching map."
+                  loading="lazy"
+                  width="720"
+                  height="460"
+                />
+              </figure>
             </article>
           </div>
         </div>

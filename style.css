@@ -66,20 +66,6 @@ a[href^="mailto"]:after {
   background: center/contain no-repeat
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath stroke='%23201e19' stroke-width='2' fill='none' d='M2 14 14 2M3 2h11v11'/%3E%3C/svg%3E");
 }
-.demo button:before {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 0.8em;
-  border-inline: 3px solid currentColor;
-  margin-right: 8px;
-}
-.demo button[aria-label^="Resume"]:before {
-  width: 0;
-  height: 0;
-  border: 0.4em solid transparent;
-  border-left: 0.65em solid currentColor;
-}
 .jump {
   position: absolute;
   top: 0;
@@ -253,15 +239,9 @@ select {
   font: 16px var(--mono);
 }
 .choices select {
-  border: none;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font-size: 14px;
-  width: 175px;
-  text-overflow: ellipsis;
+  display: none;
 }
 [aria-pressed="true"],
-select:has(option:checked:not([value=""])),
 .choices button:hover {
   background: var(--ink);
   color: var(--paper);
@@ -296,46 +276,52 @@ select:has(option:checked:not([value=""])),
 .projects details summary {
   font-weight: 400;
 }
-.projects img {
-  width: 100%;
+.projects .preview {
+  margin: 0;
+  min-width: 0;
+}
+.projects .preview img,
+.demo canvas {
   height: auto;
-  border-radius: 12px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 720/460;
+}
+.projects .preview img,
+.demo {
+  background: var(--paper);
+  border-radius: 16px;
 }
 .demo {
-  position: relative;
-  border: var(--line);
-  box-shadow: 4px 5px var(--ink);
-  background: var(--paper);
-  border-radius: 5px;
-  padding: 22px 28px 8px;
-  font: 15px/1.4 var(--mono);
+  min-width: 0;
 }
-.demo:before {
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: 37%;
-  width: 26%;
-  height: 26px;
-  background: var(--yellow);
-  opacity: 0.9;
-  transform: rotate(-4deg);
+.demo canvas {
+  border-radius: 16px 16px 0 0;
 }
-.demo pre {
-  border-block: 1px dashed currentColor;
-  white-space: pre-wrap;
-  margin: 14px 0 0;
-  padding: 24px 0;
-  min-height: calc(4.5em + 50px);
-  font: 18px/1.5 var(--mono);
+.demo > div {
+  padding: 0 12px;
+  font: 14px var(--mono);
 }
 .demo button {
-  border: 0;
-  padding: 6px;
+  border: none;
+  padding: 4px;
+  min-width: 48px;
   font: inherit;
-}
-.demo button:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 1140px) {
+  .choices button {
+    display: none;
+  }
+  .choices select {
+    display: block;
+    width: 100%;
+    background: var(--paper);
+  }
+  .demo > div {
+    font-size: 12px;
+  }
 }
 blockquote {
   font-size: clamp(24px, 3vw, 45px);
@@ -424,23 +410,9 @@ footer nav {
     height: 40px;
     padding: 3px;
   }
-  .choices {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .choices button {
-    padding: 8px 4px;
-    font-size: 14px;
-  }
-  .choices select {
-    grid-column: 1/-1;
-    padding: 6px 0;
-    width: 146px;
-  }
   .projects article:not([hidden]) {
     grid-template-columns: minmax(0, 1fr);
-    padding: 6px 0;
+    padding: 18px 0 6px;
     gap: 24px;
   }
   .projects p {
@@ -448,19 +420,6 @@ footer nav {
   }
   .projects a {
     margin-right: 10px;
-  }
-  .demo {
-    padding: 16px 16px 4px;
-    font-size: 13px;
-  }
-  .demo pre {
-    font-size: 14px;
-    padding: 16px 0;
-    min-height: calc(4.5em + 34px);
-  }
-  .demo:before {
-    height: 20px;
-    top: -9px;
   }
   footer {
     align-items: start;
