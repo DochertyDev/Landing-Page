@@ -23,7 +23,6 @@ body {
   overflow-wrap: anywhere;
 }
 button,
-select,
 a,
 summary {
   font: inherit;
@@ -50,8 +49,7 @@ a {
 }
 header,
 footer,
-nav,
-.demo > div {
+nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -224,12 +222,48 @@ li + li {
 }
 .choices {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
+  gap: 6px;
+  padding: 5px;
+  border: var(--line);
+  border-radius: 14px;
 }
-button,
-select {
+.choices button {
+  flex: 1 1 auto;
+  border-color: transparent;
+  padding: 6px;
+  font-size: clamp(13px, 1.45vw, 16px);
+}
+.choices button:hover {
+  background: var(--paper);
+}
+.choices button[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.choices button:focus-visible {
+  outline-offset: 0;
+}
+@media (max-width: 880px) {
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .choices button {
+    grid-column: span 2;
+  }
+  .choices button:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 490px) {
+  .choices button:nth-child(n) {
+    grid-column: span 3;
+  }
+  .choices button:last-child {
+    grid-column: 1 / -1;
+  }
+}
+button {
   padding: 10px 18px;
   min-height: 44px;
   max-width: 100%;
@@ -237,14 +271,6 @@ select {
   border-radius: 9px;
   background: transparent;
   font: 16px var(--mono);
-}
-.choices select {
-  display: none;
-}
-[aria-pressed="true"],
-.choices button:hover {
-  background: var(--ink);
-  color: var(--paper);
 }
 .projects article {
   border: none;
@@ -299,26 +325,10 @@ select {
   border-radius: 16px 16px 0 0;
 }
 .demo > div {
-  padding: 0 12px;
+  padding: 12px;
   font: 14px var(--mono);
 }
-.demo button {
-  border: none;
-  padding: 4px;
-  min-width: 48px;
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 @media (max-width: 1140px) {
-  .choices button {
-    display: none;
-  }
-  .choices select {
-    display: block;
-    width: 100%;
-    background: var(--paper);
-  }
   .demo > div {
     font-size: 12px;
   }
