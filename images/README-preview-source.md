@@ -1,6 +1,6 @@
 # Portfolio previews
 
-The desktop screenshot is a 1440 × 920 Chromium viewport capture at device scale 1. Serve the portfolio locally, wait for fonts to load, scroll down 460 px and let the default Knowledge Inbox animation settle on its poster frame. All five project tabs are visible.
+The desktop screenshot is a full-page Chromium capture at a 1440 × 920 viewport and device scale 1. Open the portfolio without a URL fragment, wait for fonts and images to load and capture the entire page with all four sections closed.
 
 The earlier mobile screenshot is a full-page Chromium capture at 390 × 844 and device scale 2. It shows the previous RedactFlow default with fictional data.
 

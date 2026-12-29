@@ -8,7 +8,7 @@
 
 [Explore the live portfolio](https://dochertydev.github.io/Landing-Page/) · [View the mobile screenshot](images/Mobile.png)
 
-[![Personal projects with all five tabs and the Knowledge Inbox preview](images/LandingPageScreenshot.png)](https://dochertydev.github.io/Landing-Page/)
+[![Full desktop portfolio with Experience, Personal projects, Certifications and Testimonial collapsed](images/LandingPageScreenshot.png)](https://dochertydev.github.io/Landing-Page/)
 
 ## Run locally
 
