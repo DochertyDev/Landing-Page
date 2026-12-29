@@ -8,7 +8,7 @@
 
 [Explore the live portfolio](https://dochertydev.github.io/Landing-Page/) · [View the mobile screenshot](images/Mobile.png)
 
-[![Portfolio with the Personal projects folder open to RedactFlow](images/LandingPageScreenshot.png)](https://dochertydev.github.io/Landing-Page/)
+[![Full desktop portfolio with Experience, Personal projects, Certifications and Testimonial collapsed](images/LandingPageScreenshot.png)](https://dochertydev.github.io/Landing-Page/)
 
 ## Run locally
 
